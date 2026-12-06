@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded',function(){
   if(v===total%10){var r=document.getElementById('replay');if(r){r.style.display='block';var f=window.TOUSSU_FAITS||[];
    r.querySelector('span').innerHTML=f.length?f[Math.floor(Math.random()*f.length)]:'';setTimeout(function(){S.ding(0);setTimeout(function(){S.ding(0)},350)},600)}}}
  var g=c&&c.getAttribute('data-goat');
- if(g&&location.protocol!=='file:'){fetch('https://'+g+'.goatcounter.com/counter/TOTAL.json').then(function(r){return r.json()}).then(function(j){total=parseInt(String(j.count).replace(/[^0-9]/g,''))||0;rouleaux(total);match()}).catch(function(){match()})}
+ if(g&&location.protocol!=='file:'){fetch('https://'+g+'.goatcounter.com/counter/TOTAL.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){total=parseInt(String(j.count).replace(/[^0-9]/g,''))||0;rouleaux(total);match()}).catch(function(){match()})}
  else{rouleaux(0);match()}
 });
 })();
