@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Toussu Experience - flippers, manuels en fran&ccedil;ais, bancs de test et Need for Speed IV</title>
+<meta name="description" content="Le site de Toussu : flippers restaur&eacute;s (Come Back, Samba ALBEN, Aztec, Space Hawks...), manuels techniques en fran&ccedil;ais, bancs de test et Need for Speed IV.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"><style>
+.entree{max-width:920px;margin:0 auto;text-align:center;padding:10px 8px 30px}
+.entree .haut{padding:24px 0 6px;justify-content:center;gap:24px}
+.entree .ban{transform:scale(1.25);margin:18px 40px}
+.accroche{color:#c8c8ff;font-size:11pt;margin:18px 0 6px}
+.consigne{font:bold 11pt Orbitron,Arial,sans-serif;color:#ffff80;letter-spacing:1px;min-height:20px;margin:16px 0 6px}
+.facade{position:relative;margin:8px auto 4px;width:min(880px,98%);aspect-ratio:16/9;border-radius:6px;box-shadow:0 10px 24px #000}
+.facade img{display:block;width:100%;height:100%;border-radius:6px}
+.bt{position:absolute;top:37.5%;width:17.19%;height:30.56%;border-radius:50%;border:0;padding:0;cursor:pointer;background:transparent;transition:box-shadow .2s,background .2s,transform .08s}
+.bt-start{left:12.58%}.bt-launch{left:69.14%}
+.zone{position:absolute;border:0;padding:0;background:transparent;cursor:pointer;border-radius:6px}
+.zone:hover{box-shadow:0 0 14px rgba(255,230,140,.6)}
+.z-fente{left:46.1%;top:45.8%;width:7.4%;height:15.3%}
+.z-fente.appel{animation:pret .5s 4}
+.z-retour{left:45.1%;top:64.2%;width:9.8%;height:16%}
+.credit{position:absolute;left:44.92%;top:35.97%;width:9.84%;height:7.5%;border-radius:4px;display:none;align-items:center;justify-content:center;background:#0a0a0a;color:#ffb030;font:bold clamp(7px,1.25vw,13px) Arial;letter-spacing:1px;text-shadow:0 0 6px #ff8000;pointer-events:none}
+.credit.on{display:flex}
+.piece{position:absolute;left:48.3%;top:20%;width:3.6%;aspect-ratio:1;border-radius:50%;display:none;align-items:center;justify-content:center;font:bold clamp(6px,.9vw,10px) Arial;color:#555;
+ background:radial-gradient(circle at 35% 30%,#fff,#d8d8d8 40%,#8a8a8a 80%);box-shadow:0 2px 4px #000;pointer-events:none}
+.bt:hover{box-shadow:0 0 18px rgba(255,230,140,.55)}
+.bt:active,.bt.enfonce{transform:scale(.95);box-shadow:inset 0 0 30px rgba(0,0,0,.65)}
+.bt.allume{background:radial-gradient(circle,rgba(255,255,220,.45),rgba(255,220,80,.15) 60%,transparent 72%);box-shadow:0 0 34px #ffe680}
+.bt.pret{animation:pret .6s infinite}
+@keyframes pret{50%{background:radial-gradient(circle,rgba(255,255,220,.5),rgba(255,200,60,.2) 60%,transparent 72%);box-shadow:0 0 40px #ffd040}}
+#bille{position:fixed;width:26px;height:26px;border-radius:50%;display:none;z-index:50;
+ background:radial-gradient(circle at 35% 30%,#fff,#dcdce6 25%,#8a8a98 60%,#2c2c36);box-shadow:0 0 10px #8080ff}
+.sansson{display:inline-block;margin:10px 0 4px;font-size:9.5pt}
+.entree .liste{margin:22px auto 0;max-width:640px;text-align:left}
+.entree h3{margin-top:26px}
+@media(max-width:820px){.entree .ban{transform:none;margin:6px}.entree .haut{gap:6px}}
+</style></head>
+<body><div class="entree">
+<div class="haut"><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."><span class="ban"><b>TOUSSU EXPERIENCE</b><i>FLIPPERS &bull; &Eacute;LECTRONIQUE &bull; NEED FOR SPEED IV</i></span><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."></div>
+<p class="accroche">Flippers restaur&eacute;s, manuels techniques en fran&ccedil;ais, bancs de test&hellip; et Need for Speed IV.</p>
+<div class="consigne" id="consigne">Mettez une pi&egrave;ce de 1 F</div>
+<div class="facade"><img src="images/facade.jpg" alt="Fa&ccedil;ade de flipper : START, monnayeur 1 F la partie, LAUNCH BALL" width="1280" height="720">
+<button class="bt bt-start" id="bstart" title="START" aria-label="START"></button>
+<button class="bt bt-launch" id="blaunch" title="Lancer la bille" aria-label="LAUNCH BALL"></button>
+<button class="zone z-fente" id="fente" title="Mettre une pi&egrave;ce de 1 F" aria-label="Mettre une pi&egrave;ce"></button>
+<button class="zone z-retour" id="retour" title="Rendre la pi&egrave;ce" aria-label="Coin return"></button>
+<div class="credit" id="credit"></div><div class="piece" id="piece">1F</div></div>
+<a class="sansson" href="accueil.html">Entrer sans le son &raquo;</a>
+<audio id="bienvenue" preload="auto" src="sons/Come_Back_Bienvenue.wav"></audio>
+<div id="bille"></div>
+<h3>Quoi de neuf ?</h3>
+<table class="liste"><tr><th width="110">Date</th><th>Nouveaut&eacute;</th></tr>
+<tr><td>D&eacute;c. 2026</td><td><span class="nouv">NOUVEAU !</span> <a href="panne.html"><b>Trouvez la panne !</b></a> : &agrave; vous de jouer les d&eacute;panneurs.</td></tr>
+<tr><td>D&eacute;c. 2026</td><td><span class="nouv">NOUVEAU !</span> Les pages de l'<a href="flippers/escape-from-the-lost-world.html">Escape from the Lost World</a> (manuel de r&eacute;paration 6803), du <a href="flippers/jacks-to-open.html">Jacks to Open</a>, du <a href="flippers/pat-hand.html">Pat Hand</a> et du <a href="flippers/space-mission.html">Space Mission</a>.</td></tr>
+<tr><td>D&eacute;c. 2026</td><td>Le <a href="flippers/come-back.html">Come Back</a> : manuel, sch&eacute;ma, EPROM avec la voix &laquo;&nbsp;Bienvenue&nbsp;&raquo;.</td></tr>
+<tr><td>D&eacute;c. 2026</td><td>L'<a href="flippers/aztec.html">Aztec</a> et le <a href="flippers/space-hawks.html">Space Hawks</a> : manuels en fran&ccedil;ais.</td></tr>
+<tr><td>D&eacute;c. 2026</td><td><a href="flippers/dede-la-came.html"><b>D&eacute;d&eacute; la Came</b></a> : l'aide au d&eacute;pannage du moteur du Samba ALBEN.</td></tr>
+<tr><td>D&eacute;c. 2026</td><td><a href="nfs/ancien/index.htm">Need for Speed Experience</a> est de retour, avec un menu qui marche.</td></tr>
+<tr><td>D&eacute;c. 2026</td><td>Ouverture du site.</td></tr></table>
+</div>
+<div id="tiltmsg">TILT</div>
+<script src="site.js"></script>
+<script>(function(){
+var T=window.TOUSSU||{},son=document.getElementById('bienvenue'),st=document.getElementById('bstart'),la=document.getElementById('blaunch'),
+fe=document.getElementById('fente'),re=document.getElementById('retour'),cr=document.getElementById('credit'),pi=document.getElementById('piece'),
+c=document.getElementById('consigne'),b=document.getElementById('bille'),credits=0,partie=false,parti=false;
+function aff(){if(partie){cr.textContent='BALLE 1';cr.classList.add('on')}else if(credits>0){cr.textContent='CRÉDIT '+credits;cr.classList.add('on')}else cr.classList.remove('on')}
+fe.onclick=function(){if(partie||credits>=9)return;pi.style.display='flex';
+ pi.animate([{transform:'translateY(0) scale(1)',opacity:1},{transform:'translateY(260%) scale(.9)',opacity:1,offset:.8},{transform:'translateY(330%) scale(.3)',opacity:0}],{duration:600,easing:'ease-in'}).onfinish=function(){pi.style.display='none';credits++;aff();T.clac&&T.clac();c.textContent='Appuyez sur START'}};
+re.onclick=function(){if(partie||credits==0)return;credits=0;aff();T.clac&&T.clac();c.textContent='Pièce rendue. Mettez une pièce de 1 F'};
+st.onclick=function(){if(partie)return;if(credits==0){c.textContent="Mettez d'abord une pièce de 1 F";fe.classList.remove('appel');void fe.offsetWidth;fe.classList.add('appel');return}
+ credits--;partie=true;aff();st.classList.add('allume');la.classList.add('pret');c.textContent='Lancez la bille !';
+ if(!T.muet){try{son.currentTime=0;son.play()}catch(e){}}};
+la.onclick=function(){
+ if(!partie){c.textContent=credits?"Appuyez d'abord sur START":"Mettez d'abord une pièce de 1 F";return}
+ if(parti)return;parti=true;la.classList.remove('pret');la.classList.add('enfonce');c.textContent='';
+ var r=la.getBoundingClientRect(),t=document.querySelector('.entree .ban').getBoundingClientRect();
+ b.style.left=(r.left+r.width/2-13)+'px';b.style.top=(r.top-20)+'px';b.style.display='block';
+ b.animate([{transform:'translate(0,0)'},{transform:'translate(0,'+(t.top-r.top-10)+'px)',offset:.55},
+  {transform:'translate('+(t.left+t.width/2-r.left-r.width/2)+'px,'+(t.top-r.top-10)+'px)'}],{duration:1100,easing:'cubic-bezier(.2,.8,.4,1)',fill:'forwards'});
+ setTimeout(function(){location.href='accueil.html'},1500)};
+})();</script>
+<script>(function(){var n=0,t;document.querySelectorAll('.globe').forEach(function(g){g.addEventListener('click',function(){n++;clearTimeout(t);t=setTimeout(function(){n=0},900);if(n>=3){n=0;var p=document.querySelector('.entree'),m=document.getElementById('tiltmsg');p.classList.remove('tilt');void p.offsetWidth;p.classList.add('tilt');m.style.display='block';setTimeout(function(){m.style.display='none'},2500)}})})})();</script>
+<script data-goatcounter="https://toussu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
