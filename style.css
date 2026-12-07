@@ -43,7 +43,8 @@ img.vign{width:120px;height:90px;object-fit:cover;border:1px solid #444}
 .barre.fini span{background:repeating-linear-gradient(90deg,#ffff80 0 9px,#000 9px 11px)}
 .barre em{position:absolute;right:2px;top:1px;font:bold 10px/12px Arial;color:#fff;font-style:normal;background:#000;padding:1px 3px;border:1px solid #606090}
 .mini{max-width:180px}
-.note{color:#ffff80;font-size:11pt}.fiche small{color:#a0a0c0}
+.note{color:#ffff80;font-size:11pt}
+.rl{display:inline-flex;gap:2px;padding:2px 3px;background:linear-gradient(#3a2a10,#1a1206);border:1px solid #b08a3a;border-radius:3px;vertical-align:middle}.rl b{display:inline-block;width:13px;text-align:center;font:bold 14px/18px Georgia,serif;color:#f2e6c4;background:linear-gradient(#000,#2e2e2e 50%,#000);border-radius:2px}.fiche small{color:#a0a0c0}.fiche small{color:#a0a0c0}
 details.crit{margin-top:6px;font-size:9pt;color:#c8c8e0}details.crit summary{cursor:pointer;color:#80c0ff}
 table.grille{width:100%;border-collapse:collapse;margin-top:4px}table.grille td,table.grille th{border-bottom:1px solid #202050;padding:2px 4px;font-size:9.5pt}table.grille th{color:#ffff80;text-align:center}
 .start{display:block;margin:14px auto;width:220px;padding:14px 0;font:900 22px Orbitron,"Arial Black",sans-serif;letter-spacing:3px;color:#fff;background:radial-gradient(circle at 50% 35%,#ff6060,#b00000 60%,#500000);border:3px solid #ffd040;border-radius:40px;box-shadow:0 0 14px #ff4040,inset 0 -4px 0 #400000;cursor:pointer;animation:clig 1.2s infinite}
