@@ -55,8 +55,9 @@ h2.titre{font:bold 22pt Arial,sans-serif;letter-spacing:2px;color:#ffd84a;text-s
 <div class="haut"><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."><a class="ban" href="accueil.html"><b>TOUSSU EXPERIENCE</b><i>FLIPPERS &bull; &Eacute;LECTRONIQUE &bull; NEED FOR SPEED IV</i></a><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."></div>
 <div class="menuh"><a class="retour" href="accueil.html">&#9664; Accueil</a><a href="flippers.html">Mes flippers</a><a href="flippers/come-back.html">Come Back</a><a href="flippers/jacks-to-open.html">Jacks to Open</a></div>
 <div class="seul"><h2 class="titre">Voici mes plateaux restaur&eacute;s</h2>
+<div class="menuh" id="tous" style="display:none;margin:-8px 0 16px"><a class="retour" id="fiche" href="#">&#9664; Retour &agrave; la fiche</a><a href="plateaux.html">Voir tous mes plateaux &raquo;</a></div>
 
-<div class="machine"><i class="r1"></i><i class="r2"></i>
+<div class="machine" id="cb"><i class="r1"></i><i class="r2"></i>
 <div class="entete"><a href="flippers/come-back.html"><img src="images/cb_flyer_cifa.jpg" alt="Flyer CIFA du Come Back"></a><div class="nom">COME BACK n&deg;2<span class="an">CIFA &mdash; 1988</span></div></div>
 <div class="etiq av">AVANT</div>
 <div class="defauts">
@@ -86,7 +87,7 @@ h2.titre{font:bold 22pt Arial,sans-serif;letter-spacing:2px;color:#ffd84a;text-s
 </div>
 </div>
 
-<div class="machine"><i class="r1"></i><i class="r2"></i>
+<div class="machine" id="jk"><i class="r1"></i><i class="r2"></i>
 <div class="entete"><a href="flippers/jacks-to-open.html"><img src="images/jto_fronton.jpg" alt="Fronton du Jacks to Open"></a><div class="nom">JACKS TO OPEN<span class="an">GOTTLIEB &mdash; 1984</span></div></div>
 <div class="etiq av">AVANT</div>
 <div class="defauts">
@@ -94,7 +95,6 @@ h2.titre{font:bold 22pt Arial,sans-serif;letter-spacing:2px;color:#ffd84a;text-s
 <a class="lb" data-g="jk-av" href="images/resto_jto_av_037.jpg"><img src="images/resto_jto_av_037.jpg" alt=""></a>
 <a class="lb" data-g="jk-av" href="images/resto_jto_av_038.jpg"><img src="images/resto_jto_av_038.jpg" alt=""></a>
 <a class="lb" data-g="jk-av" href="images/resto_jto_av_039.jpg"><img src="images/resto_jto_av_039.jpg" alt=""></a>
-<a class="lb" data-g="jk-av" href="images/resto_jto_def_1.jpg"><img src="images/resto_jto_def_1.jpg" alt=""></a>
 <a class="lb" data-g="jk-av" href="images/resto_jto_def_4.jpg"><img src="images/resto_jto_def_4.jpg" alt=""></a>
 </div>
 <div class="etiq ap">APR&Egrave;S</div>
@@ -136,4 +136,9 @@ lb.querySelector('.ferme').onclick=function(){lb.classList.remove('on')};
 lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('on')});
 document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='ArrowLeft')bouge(-1);else if(e.key==='ArrowRight')bouge(1);else if(e.key==='Escape')lb.classList.remove('on');});
 })();</script>
+<script>(function(){var m=(location.search.match(/[?&]m=(cb|jk)/)||[])[1];if(!m)return;
+var autre=m==='cb'?'jk':'cb';document.getElementById(autre).style.display='none';
+document.querySelector('h2.titre').innerHTML='Restauration du plateau';
+var f=document.getElementById('fiche');f.href=m==='cb'?'flippers/come-back.html':'flippers/jacks-to-open.html';
+document.getElementById('tous').style.display='flex';})();</script>
 </body></html>
