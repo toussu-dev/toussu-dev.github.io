@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Mes plateaux restaurés - Toussu Experience</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"><script src="faits.js"></script><style>.menuh{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px 0 12px}
+.menuh a,.menuh a:visited,.menuh a.btn{flex:0 1 auto;min-width:76px;margin:0;display:inline-block;padding:4px 8px;font:bold 10.5px Arial,sans-serif;color:#d0d0d0;text-decoration:none;text-transform:uppercase;letter-spacing:.5px;text-align:center;white-space:nowrap;background:linear-gradient(#3a3a7a,#0a0a30);border:1px solid #6a6ab0;border-radius:2px;box-shadow:none}
+.menuh a:hover{color:#ffff80;box-shadow:0 0 8px #8080c0}.menuh a.ici{color:#ffff80;border-color:#ffff80}
+.menuh a.retour,.menuh a.retour:visited{background:linear-gradient(#5a5a5a,#1e1e1e);border-color:#888}
+.seul{max-width:980px;margin:0 auto;padding:0 16px 20px;text-align:center}
+h2.titre{font:bold 22pt Arial,sans-serif;letter-spacing:2px;color:#ffd84a;text-shadow:0 0 8px #a07000,2px 2px 0 #000;margin:10px 0 18px;text-decoration:none}
+
+/* cadre riveté */
+.machine{position:relative;margin:0 0 34px;padding:22px 22px 18px;border-radius:8px;
+ background:linear-gradient(160deg,#2a2a34,#121218 60%,#1e1e28);
+ border:3px solid #6c6c7c;box-shadow:inset 0 0 0 2px #1a1a20,inset 0 0 18px #000,0 8px 22px #000}
+.machine:before,.machine:after,.machine .r1,.machine .r2{content:"";position:absolute;width:12px;height:12px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#fff,#b8b8c4 30%,#55555f 70%,#222 100%);box-shadow:1px 1px 2px #000}
+.machine:before{top:7px;left:7px}.machine:after{top:7px;right:7px}.machine .r1{bottom:7px;left:7px}.machine .r2{bottom:7px;right:7px}
+.entete{display:flex;align-items:center;gap:16px;justify-content:center;margin-bottom:14px}
+.entete img{height:90px;border:1px solid #555;box-shadow:0 0 8px #000}
+.entete .nom{font:bold 20pt Arial,sans-serif;color:#fff;letter-spacing:2px;text-shadow:0 0 6px #6060ff}
+.entete .an{display:block;font:11pt Arial,sans-serif;color:#a0a0c0;letter-spacing:1px}
+
+/* bandeaux AVANT / APRÈS façon insert */
+.etiq{display:inline-block;margin:6px 0 10px;padding:4px 22px;font:bold 13px Arial,sans-serif;letter-spacing:4px;border-radius:12px;color:#000}
+.etiq.av{background:radial-gradient(#ff9a7a,#c02000);box-shadow:0 0 10px #ff4020}
+.etiq.ap{background:radial-gradient(#b8ff9a,#20a000);box-shadow:0 0 10px #40ff20}
+
+.defauts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:18px}
+.defauts a{position:relative;display:block;border:1px solid #444;overflow:hidden;background:#000}
+.defauts img{display:block;width:100%;height:130px;object-fit:cover;transition:transform .3s}
+.defauts a:hover img{transform:scale(1.08)}
+.defauts span{position:absolute;left:0;right:0;bottom:0;padding:2px 4px;font:bold 9.5pt Arial,sans-serif;color:#ffff80;background:rgba(0,0,0,.7)}
+
+.grande{display:block;border:2px solid #555;box-shadow:0 0 16px #000;margin:0 auto 8px;max-width:640px}
+.grande img{display:block;width:100%}
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;max-width:640px;margin:0 auto}
+.galerie a{display:block;border:1px solid #444}
+.galerie img{display:block;width:100%;height:90px;object-fit:cover}
+.aide{font-size:9pt;color:#a0a0c0;margin:8px 0 0}
+
+/* visionneuse */
+#lb{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.92);align-items:center;justify-content:center;flex-direction:column}
+#lb.on{display:flex}
+#lb .boite{position:relative;max-width:94vw;max-height:84vh;padding:10px;border-radius:6px;background:linear-gradient(160deg,#2a2a34,#121218);border:3px solid #6c6c7c;box-shadow:0 0 30px #000}
+#lb img{display:block;max-width:calc(94vw - 26px);max-height:calc(84vh - 26px)}
+#lb .leg{margin-top:10px;font:bold 11pt Arial,sans-serif;color:#ffff80;letter-spacing:1px}
+#lb .nb{font:9pt Arial,sans-serif;color:#a0a0c0;margin-top:2px}
+#lb button{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:64px;font:bold 22px Arial;color:#d0d0d0;cursor:pointer;
+ background:linear-gradient(#3a3a7a,#0a0a30);border:1px solid #6a6ab0;border-radius:3px}
+#lb button:hover{color:#ffff80;box-shadow:0 0 10px #8080c0}
+#lb .prec{left:12px}#lb .suiv{right:12px}
+#lb .ferme{top:14px;right:12px;transform:none;width:40px;height:36px;font-size:18px}
+@media(max-width:600px){.entete img{height:60px}.entete .nom{font-size:15pt}.machine{padding:18px 10px 14px}.defauts img{height:100px}}
+</style></head>
+<body><div class="page">
+<div class="haut"><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."><a class="ban" href="accueil.html"><b>TOUSSU EXPERIENCE</b><i>FLIPPERS &bull; &Eacute;LECTRONIQUE &bull; NEED FOR SPEED IV</i></a><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."></div>
+<div class="menuh"><a class="retour" href="accueil.html">&#9664; Accueil</a><a href="flippers.html">Mes flippers</a><a href="flippers/come-back.html">Come Back</a><a href="flippers/jacks-to-open.html">Jacks to Open</a></div>
+<div class="seul"><h2 class="titre">Voici mes plateaux restaur&eacute;s</h2>
+
+<div class="machine"><i class="r1"></i><i class="r2"></i>
+<div class="entete"><a href="flippers/come-back.html"><img src="images/cb_flyer_cifa.jpg" alt="Flyer CIFA du Come Back"></a><div class="nom">COME BACK n&deg;2<span class="an">CIFA &mdash; 1988</span></div></div>
+<div class="etiq av">AVANT</div>
+<div class="defauts">
+<a class="lb" data-g="cb-av" title="Fissure dans le rose" href="images/resto_cb_def_33.jpg"><img src="images/resto_cb_def_33.jpg" alt=""><span>Fissure</span></a>
+<a class="lb" data-g="cb-av" title="Fissure dans le rose" href="images/resto_cb_def_34.jpg"><img src="images/resto_cb_def_34.jpg" alt=""><span>Fissure</span></a>
+<a class="lb" data-g="cb-av" title="Le vert du rond du milieu" href="images/resto_cb_def_11.jpg"><img src="images/resto_cb_def_11.jpg" alt=""><span>Vert du rond</span></a>
+<a class="lb" data-g="cb-av" title="Le vert du rond du milieu" href="images/resto_cb_def_10.jpg"><img src="images/resto_cb_def_10.jpg" alt=""><span>Vert du rond</span></a>
+<a class="lb" data-g="cb-av" title="Le bleu autour du bumper" href="images/resto_cb_def_22.jpg"><img src="images/resto_cb_def_22.jpg" alt=""><span>Bleu du bumper</span></a>
+<a class="lb" data-g="cb-av" href="images/resto_cb_def_23.jpg"><img src="images/resto_cb_def_23.jpg" alt=""></a>
+<a class="lb" data-g="cb-av" href="images/resto_cb_def_24.jpg"><img src="images/resto_cb_def_24.jpg" alt=""></a>
+<a class="lb" data-g="cb-av" href="images/resto_cb_def_26.jpg"><img src="images/resto_cb_def_26.jpg" alt=""></a>
+<a class="lb" data-g="cb-av" href="images/resto_cb_def_29.jpg"><img src="images/resto_cb_def_29.jpg" alt=""></a>
+<a class="lb" data-g="cb-av" href="images/resto_cb_def_30.jpg"><img src="images/resto_cb_def_30.jpg" alt=""></a>
+<a class="lb" data-g="cb-av" href="images/resto_cb_def_32.jpg"><img src="images/resto_cb_def_32.jpg" alt=""></a>
+</div>
+<div class="etiq ap">APR&Egrave;S</div>
+<a class="grande lb" data-g="cb-ap" href="images/resto_cb_apres.jpg"><img src="images/resto_cb_apres.jpg" alt="Plateau du Come Back n°2 restauré"></a>
+<div class="galerie">
+<a class="lb" data-g="cb-ap" href="images/resto_cb_apres_06.jpg"><img src="images/resto_cb_apres_06.jpg" alt=""></a>
+<a class="lb" data-g="cb-ap" href="images/resto_cb_apres_38.jpg"><img src="images/resto_cb_apres_38.jpg" alt=""></a>
+<a class="lb" data-g="cb-ap" href="images/resto_cb_apres_39.jpg"><img src="images/resto_cb_apres_39.jpg" alt=""></a>
+<a class="lb" data-g="cb-ap" href="images/resto_cb_apres_40.jpg"><img src="images/resto_cb_apres_40.jpg" alt=""></a>
+<a class="lb" data-g="cb-ap" href="images/resto_cb_apres_41.jpg"><img src="images/resto_cb_apres_41.jpg" alt=""></a>
+<a class="lb" data-g="cb-ap" href="images/resto_cb_apres_01.jpg"><img src="images/resto_cb_apres_01.jpg" alt=""></a>
+<a class="lb" data-g="cb-ap" href="images/resto_cb_apres_02.jpg"><img src="images/resto_cb_apres_02.jpg" alt=""></a>
+<a class="lb" data-g="cb-ap" href="images/resto_cb_apres_03.jpg"><img src="images/resto_cb_apres_03.jpg" alt=""></a>
+</div>
+</div>
+
+<div class="machine"><i class="r1"></i><i class="r2"></i>
+<div class="entete"><a href="flippers/jacks-to-open.html"><img src="images/jto_fronton.jpg" alt="Fronton du Jacks to Open"></a><div class="nom">JACKS TO OPEN<span class="an">GOTTLIEB &mdash; 1984</span></div></div>
+<div class="etiq av">AVANT</div>
+<div class="defauts">
+<a class="lb" data-g="jk-av" href="images/resto_jto_av_036.jpg"><img src="images/resto_jto_av_036.jpg" alt=""></a>
+<a class="lb" data-g="jk-av" href="images/resto_jto_av_037.jpg"><img src="images/resto_jto_av_037.jpg" alt=""></a>
+<a class="lb" data-g="jk-av" href="images/resto_jto_av_038.jpg"><img src="images/resto_jto_av_038.jpg" alt=""></a>
+<a class="lb" data-g="jk-av" href="images/resto_jto_av_039.jpg"><img src="images/resto_jto_av_039.jpg" alt=""></a>
+<a class="lb" data-g="jk-av" href="images/resto_jto_def_1.jpg"><img src="images/resto_jto_def_1.jpg" alt=""></a>
+<a class="lb" data-g="jk-av" href="images/resto_jto_def_4.jpg"><img src="images/resto_jto_def_4.jpg" alt=""></a>
+</div>
+<div class="etiq ap">APR&Egrave;S</div>
+<a class="grande lb" data-g="jk-ap" href="images/resto_jto_apres.jpg"><img src="images/resto_jto_apres.jpg" alt="Plateau du Jacks to Open restauré"></a>
+<div class="galerie">
+<a class="lb" data-g="jk-ap" href="images/resto_jto_apres_6.jpg"><img src="images/resto_jto_apres_6.jpg" alt=""></a>
+<a class="lb" data-g="jk-ap" href="images/resto_jto_apres_3.jpg"><img src="images/resto_jto_apres_3.jpg" alt=""></a>
+<a class="lb" data-g="jk-ap" href="images/resto_jto_apres_1.jpg"><img src="images/resto_jto_apres_1.jpg" alt=""></a>
+<a class="lb" data-g="jk-ap" href="images/resto_jto_apres_2.jpg"><img src="images/resto_jto_apres_2.jpg" alt=""></a>
+<a class="lb" data-g="jk-ap" href="images/resto_jto_apres_6938.jpg"><img src="images/resto_jto_apres_6938.jpg" alt=""></a>
+<a class="lb" data-g="jk-ap" href="images/resto_jto_apres_191728.jpg"><img src="images/resto_jto_apres_191728.jpg" alt=""></a>
+<a class="lb" data-g="jk-ap" href="images/resto_jto_apres_191738.jpg"><img src="images/resto_jto_apres_191738.jpg" alt=""></a>
+<a class="lb" data-g="jk-ap" href="images/resto_jto_apres_191749.jpg"><img src="images/resto_jto_apres_191749.jpg" alt=""></a>
+<a class="lb" data-g="jk-ap" href="images/resto_jto_apres_191756.jpg"><img src="images/resto_jto_apres_191756.jpg" alt=""></a>
+</div>
+</div>
+<p class="aide">Cliquez sur une photo pour l'agrandir, puis &#9664; &#9654; (ou les fl&egrave;ches du clavier) pour passer &agrave; la suivante.</p>
+</div>
+<div class="basnav"><a class="btn" href="accueil.html">&#9664; Retour &agrave; l'accueil</a><a class="btn" href="#">&#9650; Haut de page</a><a class="btn" href="flippers.html">&#9654; Mes flippers</a></div>
+<div class="pied"><span class="matchbox" id="match">MATCH<b>--</b></span>
+<div id="replay"><strong>REPLAY !</strong>Le num&eacute;ro de match est tomb&eacute; juste. Votre partie gratuite : <span></span></div>
+Toussu Experience &mdash; site fait main &mdash; mise &agrave; jour d&eacute;cembre 2026</div>
+</div>
+<div id="tiltmsg">TILT</div>
+<div id="lb"><div class="boite"><img alt=""></div><div class="leg"></div><div class="nb"></div>
+<button class="prec" title="Précédente">&#9664;</button><button class="suiv" title="Suivante">&#9654;</button><button class="ferme" title="Fermer">&#10005;</button></div>
+<script src="site.js"></script>
+<script>(function(){var n=0,t;document.querySelectorAll('.globe').forEach(function(g){g.addEventListener('click',function(){n++;clearTimeout(t);t=setTimeout(function(){n=0},900);if(n>=3){n=0;var p=document.querySelector('.page'),m=document.getElementById('tiltmsg');p.classList.remove('tilt');void p.offsetWidth;p.classList.add('tilt');m.style.display='block';setTimeout(function(){m.style.display='none'},2500)}})})})();</script>
+<script>(function(){
+var lb=document.getElementById('lb'),im=lb.querySelector('img'),leg=lb.querySelector('.leg'),nb=lb.querySelector('.nb'),liste=[],i=0;
+var noms={'cb-av':'Come Back n°2 — avant','cb-ap':'Come Back n°2 — après','jk-av':'Jacks to Open — avant','jk-ap':'Jacks to Open — après'};
+function montre(){var a=liste[i];im.src=a.getAttribute('href');leg.textContent=a.title||noms[a.dataset.g]||'';nb.textContent=(i+1)+' / '+liste.length;}
+document.querySelectorAll('a.lb').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();
+ liste=Array.prototype.slice.call(document.querySelectorAll('a.lb[data-g="'+a.dataset.g+'"]'));i=liste.indexOf(a);montre();lb.classList.add('on');});});
+function bouge(d){i=(i+d+liste.length)%liste.length;montre();}
+lb.querySelector('.prec').onclick=function(e){e.stopPropagation();bouge(-1)};
+lb.querySelector('.suiv').onclick=function(e){e.stopPropagation();bouge(1)};
+lb.querySelector('.ferme').onclick=function(){lb.classList.remove('on')};
+lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('on')});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='ArrowLeft')bouge(-1);else if(e.key==='ArrowRight')bouge(1);else if(e.key==='Escape')lb.classList.remove('on');});
+})();</script>
+</body></html>
