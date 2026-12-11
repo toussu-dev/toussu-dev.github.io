@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Remix de Plateaux — restauration de plateaux de flipper</title>
+<meta name="description" content="Restauration de plateaux de flipper : réparation des fissures, retouches de peinture, vernis. Avant/après de plateaux remis à neuf, comme un remix fidèle à l'original.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--rose:#ff2bd6;--cyan:#22e6ff;--jaune:#ffe14a;--fond:#0b0714;--carte:#160d26;--texte:#e9e3f5;--gris:#a79cc0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.6 "Segoe UI",Arial,sans-serif;
+ background-image:radial-gradient(ellipse at 20% -10%,#3a0f4a 0,transparent 55%),radial-gradient(ellipse at 110% 30%,#0b3a4a 0,transparent 50%)}
+a{color:var(--cyan)}
+.maquette{background:var(--jaune);color:#000;text-align:center;font:bold 13px Arial;padding:5px;letter-spacing:1px}
+.maquette span{background:#000;color:var(--jaune);padding:0 6px;margin:0 4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* en-tête */
+header{position:sticky;top:0;z-index:50;background:rgba(11,7,20,.88);backdrop-filter:blur(6px);border-bottom:1px solid #2a1c40}
+header .wrap{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.disque{width:58px;height:58px;border-radius:50%;flex:none;position:relative;animation:tourne 6s linear infinite;
+ background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 3px);box-shadow:0 0 0 2px #333,0 0 18px rgba(255,43,214,.5)}
+.disque:after{content:"";position:absolute;inset:30%;border-radius:50%;background:url(images/label.jpg) center/cover;box-shadow:0 0 0 2px var(--rose)}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.nom{font:900 26px/1 "Arial Black",Arial,sans-serif;letter-spacing:2px;color:#fff;text-shadow:0 0 6px var(--rose),0 0 18px var(--rose)}
+.nom small{display:block;font:600 11px Arial;letter-spacing:4px;color:var(--cyan);text-shadow:0 0 6px var(--cyan);margin-top:5px}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--texte);text-decoration:none;font:600 13px Arial;letter-spacing:1px;text-transform:uppercase;padding:8px 12px;border-radius:20px}
+nav a:hover{background:#24163a;color:var(--jaune)}
+nav a.devis{border:1px solid var(--rose);color:#fff;box-shadow:0 0 10px rgba(255,43,214,.4)}
+
+/* accroche */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:50px 0 30px}
+.hero h1{font:900 48px/1.05 "Arial Black",Arial,sans-serif;margin:0 0 16px;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--rose);text-shadow:0 0 14px rgba(255,43,214,.7)}
+.hero p{font-size:18px;color:#d6cdea;margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:30px;font:bold 14px Arial;letter-spacing:1px;text-transform:uppercase;text-decoration:none}
+.btn.plein{background:linear-gradient(90deg,var(--rose),#a33bff);color:#fff;box-shadow:0 0 20px rgba(255,43,214,.45)}
+.btn.vide{border:1px solid var(--cyan);color:var(--cyan)}
+.eq{display:flex;gap:4px;align-items:flex-end;height:28px;margin-top:26px}
+.eq i{width:6px;background:linear-gradient(var(--jaune),var(--rose));border-radius:2px;animation:eq 1s ease-in-out infinite alternate}
+@keyframes eq{from{height:4px}to{height:28px}}
+
+/* rideau avant/après */
+.rideau{position:relative;border-radius:10px;overflow:hidden;border:2px solid #3a2858;box-shadow:0 0 30px rgba(34,230,255,.25);user-select:none;touch-action:none;cursor:ew-resize;aspect-ratio:846/1100;background:#000}
+.rideau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.rideau .haut{clip-path:inset(0 0 0 50%)}
+.rideau .barre{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--jaune);box-shadow:0 0 12px var(--jaune)}
+.rideau .poignee{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;
+ background:repeating-radial-gradient(circle,#111 0 2px,#222 2px 3px);border:3px solid var(--jaune);box-shadow:0 0 14px var(--jaune);display:flex;align-items:center;justify-content:center;color:var(--jaune);font:bold 16px Arial}
+.rideau .face{position:absolute;top:12px;padding:4px 12px;border-radius:14px;font:bold 12px Arial;letter-spacing:2px;color:#000}
+.rideau .fa{left:12px;background:#ff8a6a}.rideau .fb{right:12px;background:#7dff8a}
+.legende{text-align:center;color:var(--gris);font-size:13px;margin-top:8px}
+
+/* sections */
+section{padding:60px 0;border-top:1px solid #21173a}
+.titre{font:900 32px "Arial Black",Arial,sans-serif;margin:0 0 6px}
+.titre span{color:var(--cyan);text-shadow:0 0 10px rgba(34,230,255,.6)}
+.sous{color:var(--gris);margin:0 0 30px}
+.pistes{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.piste{background:var(--carte);border:1px solid #2c1d48;border-radius:14px;padding:18px}
+.piste .ent{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.piste .num{font:900 34px "Arial Black",Arial;color:var(--rose);text-shadow:0 0 10px rgba(255,43,214,.6)}
+.piste h3{margin:0;font-size:20px}.piste h3 small{display:block;color:var(--gris);font-weight:normal;font-size:13px}
+.piste p{color:#cfc6e3;font-size:14px;margin:12px 0 0}
+
+.defauts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.defauts figure{margin:0;background:var(--carte);border-radius:10px;overflow:hidden;border:1px solid #2c1d48}
+.defauts img{width:100%;height:170px;object-fit:cover;display:block;filter:saturate(.85)}
+.defauts figcaption{padding:8px 10px;font-size:13px;font-weight:600}
+
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:e}
+.etape{background:var(--carte);border-radius:12px;padding:20px 18px;border-top:3px solid var(--rose)}
+.etape:nth-child(2){border-color:var(--cyan)}.etape:nth-child(3){border-color:var(--jaune)}.etape:nth-child(4){border-color:#7dff8a}
+.etape b{display:block;font:900 13px Arial;letter-spacing:3px;color:var(--gris);margin-bottom:6px}
+.etape h3{margin:0 0 8px;font-size:18px}
+.etape p{margin:0;color:#cfc6e3;font-size:14px}
+
+.duo{display:grid;grid-template-columns:320px 1fr;gap:34px;align-items:center}
+.portrait{aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#141414 0 3px,#1e1e1e 3px 5px);display:flex;align-items:center;justify-content:center;border:3px solid var(--rose);box-shadow:0 0 30px rgba(255,43,214,.35);color:var(--gris);font-size:14px;text-align:center;padding:40px}
+.trou{color:var(--jaune)}
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.contact div{background:var(--carte);border:1px solid #2c1d48;border-radius:12px;padding:20px}
+.contact h3{margin:0 0 6px;font-size:15px;color:var(--cyan);letter-spacing:1px;text-transform:uppercase}
+footer{padding:30px 0;color:var(--gris);font-size:13px;text-align:center;border-top:1px solid #21173a}
+@media(max-width:860px){.hero,.pistes,.duo{grid-template-columns:1fr}.hero h1{font-size:36px}.defauts{grid-template-columns:repeat(2,1fr)}.etapes,.contact{grid-template-columns:1fr 1fr}nav{display:none}}
+</style></head>
+<body>
+<div class="maquette">MAQUETTE <span>à montrer</span> — les textes entre [crochets] sont à écrire avec lui</div>
+<header><div class="wrap">
+ <a class="logo" href="#"><div class="disque"></div><div class="nom">REMIX DE PLATEAUX<small>RESTAURATION DE PLATEAUX DE FLIPPER</small></div></a>
+ <nav><a href="#remixes">Les remixes</a><a href="#defauts">Ce qu'on soigne</a><a href="#methode">La méthode</a><a href="#artiste">L'artiste</a><a class="devis" href="#contact">Contact</a></nav>
+</div></header>
+
+<div class="wrap hero">
+ <div>
+  <h1>Vos vieux plateaux,<br><em>remixés.</em></h1>
+  <p>Fissures, peinture usée, inserts ternis… On reprend l'œuvre d'origine et on lui rend son éclat, sans la trahir. Comme un bon remix : on reconnaît le morceau, mais il sonne comme au premier jour.</p>
+  <div class="btns"><a class="btn plein" href="#remixes">Voir les remixes</a><a class="btn vide" href="#contact">Demander un devis</a></div>
+  <div class="eq"><i style="animation-delay:-.1s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.8s"></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.4s"></i><i style="animation-delay:-.9s"></i></div>
+ </div>
+ <div>
+  <div class="rideau" data-pos="50"><img src="images/cb_avant.jpg" alt="Plateau du flipper Come Back avant restauration"><img class="haut" src="images/cb_apres.jpg" alt="Plateau du flipper Come Back après restauration"><span class="face fa">FACE A · AVANT</span><span class="face fb">FACE B · APRÈS</span><div class="barre"></div><div class="poignee">◀▶</div></div>
+  <div class="legende">Faites glisser le disque : Come Back (CIFA, 1988)</div>
+ </div>
+</div>
+
+<section id="remixes"><div class="wrap">
+ <h2 class="titre">Les <span>remixes</span></h2>
+ <p class="sous">Chaque plateau est une piste. Glissez le disque pour passer de la face A à la face B.</p>
+ <div class="pistes">
+  <div class="piste"><div class="ent"><span class="num">01</span><h3>Come Back<small>CIFA / Nondum — 1988</small></h3></div>
+   <div class="rideau"><img src="images/cb_avant.jpg" alt="Come Back avant"><img class="haut" src="images/cb_apres.jpg" alt="Come Back après"><span class="face fa">AVANT</span><span class="face fb">APRÈS</span><div class="barre"></div><div class="poignee">◀▶</div></div>
+   <p>Fissure dans le rose, anneau vert du rond central écaillé, bleu des bumpers usé. Retouches puis vernis. <span class="trou">[détails à compléter]</span></p></div>
+  <div class="piste"><div class="ent"><span class="num">02</span><h3>Jacks to Open<small>Gottlieb — 1984</small></h3></div>
+   <div class="rideau"><img src="images/jk_avant.jpg" alt="Jacks to Open avant"><img class="haut" src="images/jk_apres.jpg" alt="Jacks to Open après"><span class="face fa">AVANT</span><span class="face fb">APRÈS</span><div class="barre"></div><div class="poignee">◀▶</div></div>
+   <p>Usure autour des bumpers, cartes à jouer effacées, bois apparent. <span class="trou">[détails à compléter]</span></p></div>
+ </div>
+</div></section>
+
+<section id="defauts"><div class="wrap">
+ <h2 class="titre">Ce qu'on <span>soigne</span></h2>
+ <p class="sous">Les blessures habituelles d'un plateau qui a beaucoup joué.</p>
+ <div class="defauts">
+  <figure><img src="images/cb_def_33.jpg" alt="Fissure sur un plateau de flipper"><figcaption>Fissures</figcaption></figure>
+  <figure><img src="images/cb_def_11.jpg" alt="Peinture écaillée sur un plateau de flipper"><figcaption>Peinture écaillée</figcaption></figure>
+  <figure><img src="images/cb_def_22.jpg" alt="Usure autour d'un bumper"><figcaption>Usure des bumpers</figcaption></figure>
+  <figure><img src="images/jk_def_036.jpg" alt="Ronds d'usure sur un plateau Gottlieb"><figcaption>Ronds d'usure</figcaption></figure>
+  <figure><img src="images/jk_def_037.jpg" alt="Inserts et cartes effacés"><figcaption>Décors effacés</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="methode"><div class="wrap">
+ <h2 class="titre">Comment se passe <span>un remix</span></h2>
+ <p class="sous">Quatre temps, comme une bonne intro. <span class="trou">[à vérifier et compléter avec lui]</span></p>
+ <div class="etapes">
+  <div class="etape"><b>ÉTAPE 1</b><h3>Démontage et diagnostic</h3><p>Plateau mis à nu, chaque défaut repéré et photographié. <span class="trou">[…]</span></p></div>
+  <div class="etape"><b>ÉTAPE 2</b><h3>Réparations</h3><p>Fissures, trous, bois abîmé. <span class="trou">[…]</span></p></div>
+  <div class="etape"><b>ÉTAPE 3</b><h3>Retouches</h3><p>Les couleurs d'origine reprises à la main. <span class="trou">[…]</span></p></div>
+  <div class="etape"><b>ÉTAPE 4</b><h3>Vernis</h3><p>Une protection pour que le plateau rejoue longtemps. <span class="trou">[…]</span></p></div>
+ </div>
+</div></section>
+
+<section id="artiste"><div class="wrap duo">
+ <div class="portrait">[sa photo, ou une photo de son atelier]</div>
+ <div><h2 class="titre">L'<span>artiste</span></h2>
+  <p class="trou">[Quelques lignes sur lui : depuis quand il restaure des plateaux, comment il travaille, ce qu'il aime dans ce métier… et pourquoi « remix » : le DJ derrière le pinceau.]</p>
+  <p class="sous">Un des premiers à restaurer des plateaux de flipper en France.</p></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <h2 class="titre">On <span>remixe</span> le vôtre ?</h2>
+ <p class="sous">Envoyez quelques photos de votre plateau : il vous répond avec un avis et un devis.</p>
+ <div class="contact">
+  <div><h3>Contact</h3><p class="trou">[téléphone]<br>[e-mail]</p></div>
+  <div><h3>Où</h3><p class="trou">[ville / région]</p></div>
+  <div><h3>Les plateaux</h3><p class="trou">[en main propre, ou aussi par transport ?]</p></div>
+ </div>
+</div></section>
+<footer>Remix de Plateaux — restauration de plateaux de flipper · <span class="trou">[mentions]</span></footer>
+
+<script>
+document.querySelectorAll('.rideau').forEach(function(r){
+ var haut=r.querySelector('.haut'),barre=r.querySelector('.barre'),p=r.querySelector('.poignee'),on=false;
+ function pose(x){var b=r.getBoundingClientRect(),v=Math.max(0,Math.min(100,(x-b.left)/b.width*100));haut.style.clipPath='inset(0 0 0 '+v+'%)';barre.style.left=v+'%';p.style.left=v+'%';}
+ r.addEventListener('pointerdown',function(e){on=true;r.setPointerCapture(e.pointerId);pose(e.clientX)});
+ r.addEventListener('pointermove',function(e){if(on)pose(e.clientX)});
+ r.addEventListener('pointerup',function(){on=false});
+});
+</script>
+</body></html>
