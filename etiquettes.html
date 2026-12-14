@@ -32,7 +32,7 @@
 <div class="haut"><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."><a class="ban" href="accueil.html"><b>TOUSSU EXPERIENCE</b><i>FLIPPERS &bull; &Eacute;LECTRONIQUE &bull; NEED FOR SPEED IV</i></a><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."></div>
 <div class="menuh"><a class="retour" href="accueil.html">&#9664; Accueil</a><a class="retour" href="atelier.html">L'atelier</a><a href="bobines.html">Valeurs des bobines</a></div>
 <div class="seul"><div class="slogan">Une étiquette propre pour une bobine fatiguée</div><h1>Étiquettes de bobines</h1>
-<div class="g"><p>Quand l'étiquette d'une bobine est usée ou illisible, on peut en imprimer une neuve. Tapez le texte, réglez la couleur et la police, vérifiez l'aperçu, puis imprimez. La bande fait 200&nbsp;mm de long, comme une étiquette d'origine. Ce sont des étiquettes <b>compatibles</b> : elles reprennent les informations et le code couleur, Vous pouvez y ajouter le logo d'une marque ou votre propre logo.</p></div>
+<div class="g"><p>Quand l'étiquette d'une bobine est usée ou illisible, on peut en imprimer une neuve. Tapez le texte, réglez la couleur et la police, vérifiez l'aperçu, puis imprimez. La bande fait 200&nbsp;mm de long, comme une étiquette d'origine. Ce sont des étiquettes <b>compatibles</b> : elles reprennent les informations et le code couleur. Vous pouvez y ajouter le logo d'une marque ou votre propre logo.</p></div>
 <div class="et">
 <div class="grille">
 <label>LIGNE 1 (référence)<input id="l1" value="AE-26-1200" style="width:170px"></label>
@@ -48,8 +48,7 @@
 </div>
 <div class="grille">
 <label>LOGO<input id="lg" type="checkbox" style="width:22px;height:22px"></label>
-<label>CHOIX DU LOGO<span style="display:flex;align-items:center;gap:8px"><img id="aperculogo" alt="" style="width:34px;height:34px;object-fit:contain;background:#fff;border:1px solid #6a6ab0;border-radius:2px;padding:2px;visibility:hidden"><select id="choixlogo"><option value="logos/williams.svg">Williams</option><option value="logos/williams-2.svg">Williams 2</option><option value="logos/williams-3.svg">Williams 3</option><option value="logos/bally.svg">Bally</option><option value="logos/gottlieb.svg">Gottlieb</option><option value="logos/data-east.svg">Data East</option><option value="logos/stern.svg">Stern</option><option value="logos/sega.svg">Sega</option><option value="logos/capcom.svg">Capcom</option><option value="logos/zaccaria.svg">Zaccaria</option></select></span></label>
-<label>TON LOGO<input id="fl" type="file" accept="image/png,image/svg+xml,image/jpeg,image/gif,image/webp" style="width:210px;font-size:9pt"></label>
+<label>CHOIX DU LOGO<span style="display:flex;align-items:center;gap:8px"><img id="aperculogo" alt="" style="width:34px;height:34px;object-fit:contain;background:#fff;border:1px solid #6a6ab0;border-radius:2px;padding:2px;opacity:0.25"><select id="choixlogo"><option value="" selected>Choisir un logo</option><option value="logos/williams.svg">Williams</option><option value="logos/williams-2.svg">Williams 2</option><option value="logos/williams-3.svg">Williams 3</option><option value="logos/bally.svg">Bally</option><option value="logos/gottlieb.svg">Gottlieb</option><option value="logos/data-east.svg">Data East</option><option value="logos/stern.svg">Stern</option><option value="logos/sega.svg">Sega</option><option value="logos/capcom.svg">Capcom</option><option value="logos/zaccaria.svg">Zaccaria</option></select></span></label>
 <label>TAILLE DU LOGO<input id="tl" type="range" min="6" max="18" step="0.5" value="11" style="width:100px"></label>
 <label>COULEUR DU TEXTE<input id="lc" type="checkbox" checked style="width:22px;height:22px" title="Repeindre le logo dans la couleur du texte"></label>
 </div>
@@ -61,7 +60,7 @@
 <p class="info" id="orig"></p>
 <div class="cadre"><svg id="apercu" xmlns="http://www.w3.org/2000/svg"></svg></div>
 <p class="info">Aperçu à l'échelle de la bande (200 mm). À l'impression, choisissez <b>« Taille réelle »</b> ou <b>« 100 % »</b>, jamais « Ajuster à la page ». Un trait de contrôle de 100&nbsp;mm est imprimé sous la bande : mesurez-le avec une règle.</p>
-<p style="text-align:center"><button class="gros" id="imp">&#128424; IMPRIMER L'ÉTIQUETTE</button></p>
+<p style="text-align:center"><button class="gros" id="imp" style="background:#111;color:#ffe680;border:2px solid #ffe680">&#128424; IMPRIMER L'ÉTIQUETTE</button></p>
 <p id="compteur" style="text-align:center;font-style:italic;display:none"></p>
 </div></div>
 <div id="feuille"></div><script data-goatcounter="https://toussu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -75,15 +74,19 @@ nuancier('nf',Object.keys(TEINTES).map(function(k){return TEINTES[k]}),'cf');nua
 var NS='http://www.w3.org/2000/svg';
 function txt(svg,s,x,y,size,fam,wt,col,rot,maxlen){if(!s)return;var t=document.createElementNS(NS,'text');t.textContent=s;t.setAttribute('x',0);t.setAttribute('y',0);t.setAttribute('font-size',size);t.setAttribute('font-family',fam);t.setAttribute('font-weight',wt);t.setAttribute('fill',col);t.setAttribute('text-anchor','middle');t.setAttribute('dominant-baseline','central');t.setAttribute('transform','translate('+x+' '+y+') rotate('+rot+')');svg.appendChild(t);
  var L=mesure(s,size,fam,wt);if(L>maxlen){t.setAttribute('textLength',maxlen);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}
-var LOGO=null;
-function chargeLogo(url,secours){var im=new Image();im.onload=function(){LOGO=url;$('aperculogo').src=url;$('aperculogo').style.visibility='visible';$('lg').checked=true;dessine()};im.onerror=function(){if(secours){chargeLogo(secours)}else{LOGO=null;$('lg').checked=false;$('infologo').textContent='Logo introuvable : vérifiez que le fichier '+url+' est bien sur le site, dans le dossier logos à côté de cette page.';dessine()}};im.src=url}
-chargeLogo('logos/williams.svg','logos/logo-williams-bobine.svg');
+var LOGO=null,INFO_DEFAUT=$('infologo').textContent,CHARGE=0;
+function chargeLogo(url,secours){var n=++CHARGE,im=new Image(),urlFrais=url+'?v='+Date.now();
+ im.onload=function(){if(n!==CHARGE)return;LOGO=urlFrais;$('aperculogo').src=urlFrais;$('aperculogo').style.opacity='1';$('lg').checked=true;$('infologo').textContent=INFO_DEFAUT;dessine()};
+ im.onerror=function(){if(n!==CHARGE)return;if(secours){chargeLogo(secours)}else{LOGO=null;$('lg').checked=false;$('aperculogo').style.opacity='0.25';$('infologo').textContent='Logo introuvable : vérifiez que le fichier '+url+' est bien sur le site, dans le dossier logos à côté de cette page.';dessine()}};
+ im.src=urlFrais}
 function logo(svg,x,y,size,col,rot){if(!LOGO)return;var g=document.createElementNS(NS,'g');g.setAttribute('transform','translate('+x+' '+y+') rotate('+rot+')');svg.appendChild(g);
  var im=document.createElementNS(NS,'image');im.setAttribute('href',LOGO);im.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',LOGO);im.setAttribute('x',-size/2);im.setAttribute('y',-size/2);im.setAttribute('width',size);im.setAttribute('height',size);im.setAttribute('preserveAspectRatio','xMidYMid meet');
  if($('lc').checked){var fid='f'+(++logo.n);var f=document.createElementNS(NS,'filter');f.setAttribute('id',fid);f.innerHTML='<feFlood flood-color="'+col+'"/><feComposite in2="SourceAlpha" operator="in"/>';g.appendChild(f);im.setAttribute('filter','url(#'+fid+')')}
  g.appendChild(im)}logo.n=0;
 var CTX=document.createElement('canvas').getContext('2d');function mesure(s,size,fam,wt){CTX.font=wt+' '+(size*20)+'px '+fam;return CTX.measureText(s).width/20}
-function luminance(c){var n=parseInt(c.slice(1),16);return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255}
+function luminance(c){var n=parseInt(c.slice(1),16);function f(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)}return 0.2126*f(n>>16)+0.7152*f((n>>8)&255)+0.0722*f(n&255)}
+function contraste(a,b){var x=luminance(a),y=luminance(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)}
+function couleurLogo(col,fond){if(contraste(col,fond)>=2.5)return col;return contraste('#111111',fond)>=contraste('#ffffff',fond)?'#111111':'#ffffff'}
 function bande(svg,ox,oy){
  var h=Math.min(60,Math.max(20,parseFloat(String($('ha').value).replace(',','.'))||35)),n=Math.min(12,Math.max(1,parseInt($('re').value)||8)),W=200;
  var po=$('po').value.split('|'),fam=po[0],wt=po[1],k=$('ta').value/100,fond=$('cf').value,col=$('ct').value,v=$('se').value=='v',avecLogo=$('lg').checked&&!!LOGO,tl=parseFloat($('tl').value)||11;
@@ -97,7 +100,7 @@ function bande(svg,ox,oy){
   lignes.forEach(function(s,j){var off=(j-(m-1)/2)*pas;
    if(v)txt(g,s,cx+off,cy-(avecLogo?tl/2:0),sz[j],fam,wt,col,-90,h-(avecLogo?tl+3:3));
    else txt(g,s,cx-(avecLogo?tl/2:0),cy+off,sz[j],fam,wt,col,0,cw-(avecLogo?tl+1.5:1.5))});
-  if(avecLogo){var colLogo=(Math.abs(luminance(col)-luminance(fond))<0.25)?(luminance(fond)>0.5?'#111111':'#ffffff'):col;if(v)logo(g,cx,oy+h-tl/2-1,tl,colLogo,-90);else logo(g,ox+cw*i+cw-tl/2-1,cy,tl,colLogo,0)}}
+  if(avecLogo){var colLogo=couleurLogo(col,fond);if(v)logo(g,cx,oy+h-tl/2-1,tl,colLogo,-90);else logo(g,ox+cw*i+cw-tl/2-1,cy,tl,colLogo,0)}}
  return h}
 function dessine(){var svg=$('apercu');while(svg.firstChild)svg.removeChild(svg.firstChild);var h=Math.min(60,Math.max(20,parseFloat(String($('ha').value).replace(',','.'))||35));
  svg.setAttribute('viewBox','-1 -1 202 '+(h+2));svg.setAttribute('width',Math.min(860,document.querySelector('.cadre').clientWidth-30));svg.setAttribute('height',(h+2)*Math.min(860,document.querySelector('.cadre').clientWidth-30)/202);bande(svg,0,0);
@@ -112,8 +115,7 @@ $('imp').onclick=function(){var f=$('feuille');f.innerHTML='';var svg=document.c
  var t=document.createElementNS(NS,'text');t.setAttribute('x',110);t.setAttribute('y',y+1.2);t.setAttribute('font-size',3.2);t.setAttribute('font-family','Arial');t.textContent='Contrôle : ce trait doit mesurer exactement 100 mm';svg.appendChild(t);
  try{if(window.goatcounter&&goatcounter.count){goatcounter.count({path:'/compteur-impressions-etiquettes',title:'Compteur impressions étiquettes'});goatcounter.count({path:'impression-etiquette/'+($('l1').value.trim()||'sans-reference'),title:'Impression étiquette',event:true})}}catch(e){}
  setTimeout(function(){window.print()},150)};
-$('choixlogo').addEventListener('change',function(){chargeLogo(this.value)});
-$('fl').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){LOGO=r.result;$('aperculogo').src=LOGO;$('aperculogo').style.visibility='visible';$('lg').checked=true;dessine()};r.readAsDataURL(f)});
+$('choixlogo').addEventListener('change',function(){if(this.value){chargeLogo(this.value,this.value==='logos/williams.svg'?'logos/logo-williams-bobine.svg':null)}else{CHARGE++;LOGO=null;$('lg').checked=false;$('aperculogo').removeAttribute('src');$('aperculogo').style.opacity='0.25';dessine()}});
 // préremplissage depuis la fiche bobine
 (function(){var q=new URLSearchParams(location.search);['l1','l2','l3'].forEach(function(k){if(q.get(k)!==null)$(k).value=q.get(k)});
  var ref=$('l1').value.trim().toUpperCase();if(q.get('l1')&&COUL[ref])$('cf').value=TEINTES[COUL[ref]];})();
