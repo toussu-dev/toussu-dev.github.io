@@ -49,11 +49,10 @@
 <div class="grille">
 <label>LOGO<input id="lg" type="checkbox" checked style="width:22px;height:22px"></label>
 <label>CHOIX DU LOGO<select id="choixlogo"><option value="logos/williams.svg">Williams</option><option value="logos/bally.svg">Bally</option><option value="logos/gottlieb.svg">Gottlieb</option><option value="logos/data-east.svg">Data East</option><option value="logos/stern.svg">Stern</option><option value="logos/sega.svg">Sega</option><option value="logos/capcom.svg">Capcom</option><option value="logos/zaccaria.svg">Zaccaria</option></select></label>
-<label>IMAGE DU LOGO<input id="fl" type="file" accept="image/png,image/svg+xml,image/jpeg,image/gif,image/webp" style="width:230px;font-size:9pt"></label>
 <label>TAILLE DU LOGO<input id="tl" type="range" min="6" max="18" step="0.5" value="11" style="width:100px"></label>
 <label>COULEUR DU TEXTE<input id="lc" type="checkbox" checked style="width:22px;height:22px" title="Repeindre le logo dans la couleur du texte"></label>
 </div>
-<p class="info" id="infologo">Logo : choisissez la marque, la page va chercher le fichier correspondant dans le dossier logos du site (par exemple logos/williams.svg). Vous pouvez aussi choisir une autre image sur votre ordinateur pour la remplacer le temps de la visite. « Couleur du texte » repeint le logo dans la même couleur que le texte.</p>
+<p class="info" id="infologo">Logo : choisissez la marque, la page va chercher le fichier correspondant dans le dossier logos du site (par exemple logos/williams.svg). « Couleur du texte » repeint le logo dans la même couleur que le texte.</p>
 <div class="grille">
 <label>FOND<span class="nuancier" id="nf"></span></label><label>&nbsp;<input type="color" id="cf" value="#f2d21b"></label>
 <label>TEXTE<span class="nuancier" id="nt"></span></label><label>&nbsp;<input type="color" id="ct" value="#1e1e1e"></label>
@@ -111,7 +110,6 @@ $('imp').onclick=function(){var f=$('feuille');f.innerHTML='';var svg=document.c
  try{if(window.goatcounter&&goatcounter.count){goatcounter.count({path:'/compteur-impressions-etiquettes',title:'Compteur impressions étiquettes'});goatcounter.count({path:'impression-etiquette/'+($('l1').value.trim()||'sans-reference'),title:'Impression étiquette',event:true})}}catch(e){}
  setTimeout(function(){window.print()},150)};
 $('choixlogo').addEventListener('change',function(){LOGO=this.value;$('lg').checked=true;var im=new Image();im.onload=function(){dessine()};im.onerror=function(){$('infologo').textContent='Logo introuvable : vérifiez que le fichier '+LOGO+' est bien sur le site, dans le dossier logos à côté de cette page.';dessine()};im.src=LOGO});
-$('fl').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){LOGO=r.result;$('lg').checked=true;dessine()};r.readAsDataURL(f)});
 // préremplissage depuis la fiche bobine
 (function(){var q=new URLSearchParams(location.search);['l1','l2','l3'].forEach(function(k){if(q.get(k)!==null)$(k).value=q.get(k)});
  var ref=$('l1').value.trim().toUpperCase();if(q.get('l1')&&COUL[ref])$('cf').value=TEINTES[COUL[ref]];})();
