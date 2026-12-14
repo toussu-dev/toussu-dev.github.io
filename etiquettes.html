@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Étiquettes de bobines de flipper à imprimer — Toussu Experience</title>
+<meta name="description" content="Créer et imprimer une étiquette (wrapper) propre pour une bobine de flipper : texte, couleur, police, sens d'écriture, aperçu à l'échelle et impression en taille réelle.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"><script src="faits.js"></script><style>.menuh{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px 0 12px}
+.menuh a,.menuh a:visited,.menuh a.btn{flex:0 1 auto;min-width:76px;margin:0;display:inline-block;padding:4px 8px;font:bold 10.5px Arial,sans-serif;color:#d0d0d0;text-decoration:none;text-transform:uppercase;letter-spacing:.5px;text-align:center;white-space:nowrap;background:linear-gradient(#3a3a7a,#0a0a30);border:1px solid #6a6ab0;border-radius:2px;box-shadow:none}
+.menuh a:hover{color:#ffff80;box-shadow:0 0 8px #8080c0}.menuh a.ici{color:#ffff80;border-color:#ffff80}
+.menuh a.retour,.menuh a.retour:visited{background:linear-gradient(#5a5a5a,#1e1e1e);border-color:#888}
+.web{font-size:9.5pt;color:#a0a0c0;margin:-6px 0 12px;text-align:center}.web a{margin:0 4px}
+.seul{max-width:900px;margin:0 auto;padding:0 20px 20px;text-align:center}
+</style><style>
+.et{max-width:900px;margin:0 auto 20px;text-align:left}
+.grille{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;justify-content:center;margin:0 0 12px}
+.grille label{display:flex;flex-direction:column;font:bold 9pt Arial;color:#ffff80;gap:3px}
+.grille input,.grille select{background:#000;color:#fff;border:1px solid #6a6ab0;padding:5px 6px;font:11pt Arial;border-radius:2px}
+.grille input[type=color]{padding:0;width:46px;height:30px}
+.nuancier{display:flex;gap:3px}.nuancier button{width:24px;height:24px;border:1px solid #888;cursor:pointer;border-radius:2px}
+.cadre{background:#ddd;border:2px solid #555;padding:14px;margin:10px 0;overflow:auto;text-align:center}
+#apercu{display:block;margin:0 auto;background:#fff;box-shadow:0 2px 8px #000}
+.info{font-size:9.5pt;color:#a0a0c0;margin:6px 0}.orig{color:#ffd84a;font-weight:bold}
+.gros{padding:8px 20px;font:bold 12px Arial;color:#000;background:linear-gradient(#ffe680,#d9a800);border:1px solid #ffff80;border-radius:3px;cursor:pointer;letter-spacing:1px}
+#feuille{display:none}
+@media print{
+ @page{size:A4;margin:0}
+ html,body{background:#fff!important;margin:0!important;padding:0!important}
+ body>*{display:none!important}
+ body>.page{display:block!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important;width:auto!important;max-width:none!important}
+ .page>*{display:none!important}
+ .page>#feuille{display:block!important;width:210mm;height:296mm;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head>
+<body><div class="page">
+<div class="haut"><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."><a class="ban" href="accueil.html"><b>TOUSSU EXPERIENCE</b><i>FLIPPERS &bull; &Eacute;LECTRONIQUE &bull; NEED FOR SPEED IV</i></a><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."></div>
+<div class="menuh"><a class="retour" href="accueil.html">&#9664; Accueil</a><a class="retour" href="atelier.html">L'atelier</a><a href="bobines.html">Valeurs des bobines</a></div>
+<div class="seul"><div class="slogan">Une étiquette propre pour une bobine fatiguée</div><h1>Étiquettes de bobines</h1>
+<div class="g"><p>Quand l'étiquette d'une bobine est usée ou illisible, on peut en imprimer une neuve. Tapez le texte, réglez la couleur et la police, vérifiez l'aperçu, puis imprimez. La bande fait 200&nbsp;mm de long, comme une étiquette d'origine. Ce sont des étiquettes <b>compatibles</b> : elles reprennent les informations et le code couleur, pas le dessin d'origine.</p></div>
+<div class="et">
+<div class="grille">
+<label>LIGNE 1 (référence)<input id="l1" value="AE-26-1200" style="width:170px"></label>
+<label>LIGNE 2<input id="l2" value="26-1200 · 10,4 Ω" style="width:170px"></label>
+<label>LIGNE 3<input id="l3" value="" placeholder="ex. compatible Williams" style="width:200px"></label>
+</div>
+<div class="grille">
+<label>POLICE<select id="po"><option value="'Arial Narrow',Arial,sans-serif|bold">Arial Narrow gras</option><option value="Arial,Helvetica,sans-serif|bold">Arial gras</option><option value="Impact,'Arial Black',sans-serif|normal">Impact</option><option value="'Courier New',Courier,monospace|bold">Courier gras</option><option value="Orbitron,Arial,sans-serif|900">Orbitron</option></select></label>
+<label>SENS<select id="se"><option value="v">Vertical (comme l'origine)</option><option value="h">Horizontal</option></select></label>
+<label>HAUTEUR (mm)<input id="ha" type="number" min="20" max="60" step="0.5" value="35" style="width:80px"></label>
+<label>RÉPÉTITIONS<input id="re" type="number" min="1" max="12" value="8" style="width:70px"></label>
+<label>TAILLE DU TEXTE<input id="ta" type="range" min="60" max="140" value="100" style="width:120px"></label>
+</div>
+<div class="grille">
+<label>FOND<span class="nuancier" id="nf"></span></label><label>&nbsp;<input type="color" id="cf" value="#f2d21b"></label>
+<label>TEXTE<span class="nuancier" id="nt"></span></label><label>&nbsp;<input type="color" id="ct" value="#1e1e1e"></label>
+</div>
+<p class="info" id="orig"></p>
+<div class="cadre"><svg id="apercu" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<p class="info">Aperçu à l'échelle de la bande (200 mm). À l'impression, choisissez <b>« Taille réelle »</b> ou <b>« 100 % »</b>, jamais « Ajuster à la page ». Un trait de contrôle de 100&nbsp;mm est imprimé sous la bande : mesurez-le avec une règle.</p>
+<p style="text-align:center"><button class="gros" id="imp">&#128424; IMPRIMER L'ÉTIQUETTE</button></p>
+<p id="compteur" style="text-align:center;font-style:italic;display:none"></p>
+</div></div>
+<div id="feuille"></div><script data-goatcounter="https://toussu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+var COUL={"A-1496": "jaune", "A-4893": "rouge", "A-5194": "bleu", "A-5195": "blanc", "A-16570": "vert", "A-16890": "orange", "A-17875": "jaune", "A-17876": "beige", "A-17891": "blanc", "A-18102": "rouge", "A-18318": "orange", "A-18642": "blanc", "A-19300": "orange", "A-19508": "jaune", "A-20095": "rouge", "A-20558": "blanc", "A-21741": "orange", "A-24161": "bleu", "A-26450": "rose", "A-26451": "jaune", "A-26452": "rose", "A-26646": "bleu", "A-26926": "bleu", "A-27642": "jaune", "A-27643": "vert", "A-27926": "bleu", "A-28740": "beige", "A-29876": "orange", "A-30297": "bleu", "A-30468": "blanc", "FL-11629": "bleu", "FL-11630": "rouge", "FL-11722": "vert", "FL-11753": "jaune", "FL-15411": "orange", "090-5020-20": "jaune", "090-5020-30": "vert", "090-5030-00": "orange"};
+var TEINTES={jaune:'#f2d21b',rouge:'#c8312b',bleu:'#3a6fb5',vert:'#4f9a4a',orange:'#e8822a',blanc:'#f4f4f0',beige:'#d2b48c',rose:'#e89ab8',gris:'#afafaf',brun:'#915f2d'};
+var NT=['#1e1e1e','#ffffff','#5a5a5a','#1b2f6b','#7a1414'];
+function $(i){return document.getElementById(i)}
+function nuancier(id,cols,cible){var n=$(id);cols.forEach(function(c){var b=document.createElement('button');b.style.background=c;b.title=c;b.onclick=function(){$(cible).value=c;dessine()};n.appendChild(b)})}
+nuancier('nf',Object.keys(TEINTES).map(function(k){return TEINTES[k]}),'cf');nuancier('nt',NT,'ct');
+var NS='http://www.w3.org/2000/svg';
+function txt(svg,s,x,y,size,fam,wt,col,rot,maxlen){if(!s)return;var t=document.createElementNS(NS,'text');t.textContent=s;t.setAttribute('x',0);t.setAttribute('y',0);t.setAttribute('font-size',size);t.setAttribute('font-family',fam);t.setAttribute('font-weight',wt);t.setAttribute('fill',col);t.setAttribute('text-anchor','middle');t.setAttribute('dominant-baseline','central');t.setAttribute('transform','translate('+x+' '+y+') rotate('+rot+')');svg.appendChild(t);
+ var L=mesure(s,size,fam,wt);if(L>maxlen){t.setAttribute('textLength',maxlen);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}
+var CTX=document.createElement('canvas').getContext('2d');function mesure(s,size,fam,wt){CTX.font=wt+' '+(size*20)+'px '+fam;return CTX.measureText(s).width/20}
+function bande(svg,ox,oy){
+ var h=Math.min(60,Math.max(20,parseFloat(String($('ha').value).replace(',','.'))||35)),n=Math.min(12,Math.max(1,parseInt($('re').value)||8)),W=200;
+ var po=$('po').value.split('|'),fam=po[0],wt=po[1],k=$('ta').value/100,fond=$('cf').value,col=$('ct').value,v=$('se').value=='v';
+ var r=document.createElementNS(NS,'rect');r.setAttribute('x',ox);r.setAttribute('y',oy);r.setAttribute('width',W);r.setAttribute('height',h);r.setAttribute('fill',fond);r.setAttribute('stroke','#000');r.setAttribute('stroke-width',0.18);svg.appendChild(r);
+ // ordre d'origine (V48) : ligne 1 à gauche, ligne 2 au milieu, ligne 3 à droite en vertical
+ var lignes=[$('l1').value.trim(),$('l2').value.trim(),$('l3').value.trim()].filter(function(s){return s});
+ var sz=[5.3,4.76,4.76].map(function(x){return x*k}),cw=W/n;
+ for(var i=0;i<n;i++){var cx=ox+cw*(i+.5),cy=oy+h/2;
+  var g=document.createElementNS(NS,'g');var cp=document.createElementNS(NS,'clipPath');var id='c'+ox+'_'+i;cp.setAttribute('id',id);var cr=document.createElementNS(NS,'rect');cr.setAttribute('x',ox+cw*i);cr.setAttribute('y',oy);cr.setAttribute('width',cw);cr.setAttribute('height',h);cp.appendChild(cr);svg.appendChild(cp);g.setAttribute('clip-path','url(#'+id+')');svg.appendChild(g);
+  var m=lignes.length,pas=6*k;
+  lignes.forEach(function(s,j){var off=(j-(m-1)/2)*pas;
+   if(v)txt(g,s,cx+off,cy,sz[j],fam,wt,col,-90,h-3);
+   else txt(g,s,cx,cy+off,sz[j],fam,wt,col,0,cw-1.5)})}
+ return h}
+function dessine(){var svg=$('apercu');while(svg.firstChild)svg.removeChild(svg.firstChild);var h=Math.min(60,Math.max(20,parseFloat(String($('ha').value).replace(',','.'))||35));
+ svg.setAttribute('viewBox','-1 -1 202 '+(h+2));svg.setAttribute('width',Math.min(860,document.querySelector('.cadre').clientWidth-30));svg.setAttribute('height',(h+2)*Math.min(860,document.querySelector('.cadre').clientWidth-30)/202);bande(svg,0,0);
+ var ref=$('l1').value.trim().toUpperCase(),c=COUL[ref];
+ $('orig').innerHTML=c?'Couleur d\'origine publiée pour '+ref+' : <span class="orig">'+c+'</span>'+(($('cf').value.toLowerCase()!=TEINTES[c])?' — <a href="#" id="remet">remettre cette couleur</a>':''):'';
+ var a=$('remet');if(a)a.onclick=function(e){e.preventDefault();$('cf').value=TEINTES[c];dessine()}}
+['l1','l2','l3','po','se','ha','re','ta','cf','ct'].forEach(function(i){$(i).addEventListener('input',dessine);$(i).addEventListener('change',dessine)});
+$('imp').onclick=function(){var f=$('feuille');f.innerHTML='';var svg=document.createElementNS(NS,'svg');svg.setAttribute('xmlns',NS);
+ svg.setAttribute('width','210mm');svg.setAttribute('height','297mm');svg.setAttribute('viewBox','0 0 210 297');f.appendChild(svg);
+ var h=bande(svg,5,4.3);
+ var y=4.3+h+8;var l=document.createElementNS(NS,'path');l.setAttribute('d','M5 '+y+' h100 M5 '+(y-2)+' v4 M105 '+(y-2)+' v4');l.setAttribute('stroke','#000');l.setAttribute('stroke-width',0.3);l.setAttribute('fill','none');svg.appendChild(l);
+ var t=document.createElementNS(NS,'text');t.setAttribute('x',110);t.setAttribute('y',y+1.2);t.setAttribute('font-size',3.2);t.setAttribute('font-family','Arial');t.textContent='Contrôle : ce trait doit mesurer exactement 100 mm';svg.appendChild(t);
+ try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'/compteur-impressions-etiquettes',title:'Compteur impressions étiquettes'});goatcounter.count({path:'impression-etiquette/'+($('l1').value.trim()||'sans-reference'),title:'Impression étiquette',event:true})}catch(e){}
+ setTimeout(function(){window.print()},150)};
+// préremplissage depuis la fiche bobine
+(function(){var q=new URLSearchParams(location.search);['l1','l2','l3'].forEach(function(k){if(q.get(k)!==null)$(k).value=q.get(k)});
+ var ref=$('l1').value.trim().toUpperCase();if(q.get('l1')&&COUL[ref])$('cf').value=TEINTES[COUL[ref]];})();
+if(document.fonts&&document.fonts.load)document.fonts.load('900 10px Orbitron').then(dessine,dessine);
+window.addEventListener('resize',dessine);dessine();
+</script>
+<script>
+(function(){try{var x=new XMLHttpRequest();
+x.open('GET','https://toussu.goatcounter.com/counter/'+encodeURIComponent('/compteur-impressions-etiquettes')+'.json');
+x.onload=function(){try{if(x.status!==200)return;var n=JSON.parse(x.responseText).count;if(!n||n==='0')return;
+var e=document.getElementById('compteur');e.textContent=(n==='1'?'1 étiquette imprimée':n.replace(/,/g,'\u202f')+' étiquettes imprimées')+' depuis décembre 2026';e.style.display='block'}catch(err){}};
+x.send()}catch(err){}})();
+</script>
+<div class="basnav"><a class="btn" href="accueil.html">&#9664; Retour &agrave; l'accueil</a><a class="btn" href="#">&#9650; Haut de page</a><a class="btn" href="index.html">&#9654; Rejouer l'entr&eacute;e</a></div>
+<div class="pied"><span class="matchbox" id="match">MATCH<b>--</b></span>
+<div id="replay"><strong>REPLAY !</strong>Le num&eacute;ro de match est tomb&eacute; juste. Votre partie gratuite : <span></span></div>
+Toussu Experience &mdash; site fait main &mdash; mise &agrave; jour d&eacute;cembre 2026</div>
+</div>
+<div id="tiltmsg">TILT</div>
+<script src="site.js"></script>
+<script>(function(){var n=0,t;document.querySelectorAll('.globe').forEach(function(g){g.addEventListener('click',function(){n++;clearTimeout(t);t=setTimeout(function(){n=0},900);if(n>=3){n=0;var p=document.querySelector('.page'),m=document.getElementById('tiltmsg');p.classList.remove('tilt');void p.offsetWidth;p.classList.add('tilt');m.style.display='block';setTimeout(function(){m.style.display='none'},2500)}})})})();</script>
+</body></html>

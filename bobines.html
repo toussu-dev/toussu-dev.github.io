@@ -57,6 +57,18 @@ ul.conseils{margin:0;padding-left:20px;line-height:1.55}ul.conseils li{margin-bo
 #tab th.trie:after{content:" \25B2";font-size:8pt}#tab th.trie.desc:after{content:" \25BC"}
 .bt small{color:#a0a0c0;font-weight:normal}.bt.on small{color:#ffff80}
 a.lien,a.lien:visited{color:#ffff80;font-weight:bold;text-decoration:none;border-bottom:1px dotted #ffff80;cursor:pointer}a.lien:hover{color:#fff}
+/* impression de la fiche */
+#impfiche{display:none}
+@media print{
+ @page{size:A4;margin:15mm}
+ body.pf{background:#fff!important}
+ body.pf>*{display:none!important}
+ body.pf>#impfiche{display:block!important;color:#000;font:11pt Arial,sans-serif}
+ #impfiche h1{font:bold 20pt Arial;color:#000;text-decoration:none;border-bottom:2px solid #000;padding-bottom:6px;margin:0 0 12px}
+ #impfiche table{width:100%;border-collapse:collapse}#impfiche td{border:1px solid #999;padding:6px 8px;vertical-align:top;color:#000}#impfiche td.k{width:38%;font-weight:bold;background:#eee}
+ #impfiche img{max-width:120mm;max-height:90mm;margin:12px 0;border:1px solid #999}
+ #impfiche .pied{font-size:8.5pt;color:#444;margin-top:14px}
+}
 /* fiche bobine */
 #fb{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:10px}
 #fb.on{display:flex}
@@ -79,7 +91,7 @@ a.lien,a.lien:visited{color:#ffff80;font-weight:bold;text-decoration:none;border
 </style></head>
 <body><div class="page">
 <div class="haut"><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."><a class="ban" href="accueil.html"><b>TOUSSU EXPERIENCE</b><i>FLIPPERS &bull; &Eacute;LECTRONIQUE &bull; NEED FOR SPEED IV</i></a><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."></div>
-<div class="menuh"><a class="retour" href="accueil.html">&#9664; Accueil</a><a class="retour" href="atelier.html">L'atelier</a><a href="#verif">Vérifier une mesure</a><a href="#equiv">Équivalences</a><a href="#liste">Le tableau</a><a href="#calcul">Bobine inconnue</a><a href="#mesflips">Mes flippers</a><a href="#conseils">Bien mesurer</a><a href="documents.html">Documentation</a></div>
+<div class="menuh"><a class="retour" href="accueil.html">&#9664; Accueil</a><a class="retour" href="atelier.html">L'atelier</a><a href="etiquettes.html">Étiquettes</a><a href="#verif">Vérifier une mesure</a><a href="#equiv">Équivalences</a><a href="#liste">Le tableau</a><a href="#calcul">Bobine inconnue</a><a href="#mesflips">Mes flippers</a><a href="#conseils">Bien mesurer</a><a href="documents.html">Documentation</a></div>
 <div class="seul"><h1 class="titre">Valeurs ohmiques des bobines de flipper</h1>
 <p class="intro">Une bobine qui chauffe, un batteur mou, un bumper qui ne tape plus&hellip; Le premier réflexe, c'est l'ohmmètre. Cette page vous aide à comparer votre mesure à la valeur de référence, à trouver une bobine équivalente, et à retrouver une bobine inconnue. <b>Cliquez sur une référence</b> pour ouvrir sa fiche.<br><span style="font-size:9.5pt;color:#a0a0c0">Ce sont des valeurs constructeur, et chacune a été contrôlée deux fois : par une deuxième documentation, ou par le calcul à partir du fil et des spires. Celles qui ne passaient pas le contrôle ont été retirées.</span></p>
 
@@ -150,6 +162,7 @@ a.lien,a.lien:visited{color:#ffff80;font-weight:bold;text-decoration:none;border
 </div>
 </div>
 <div id="fb"><div class="machine"><i class="r1"></i><i class="r2"></i><button class="ferme" title="Fermer">&#10005;</button><h3 id="fbt"></h3><div id="fbc"></div></div></div>
+<script data-goatcounter="https://toussu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <div class="basnav"><a class="btn" href="accueil.html">&#9664; Retour &agrave; l'accueil</a><a class="btn" href="#">&#9650; Haut de page</a><a class="btn" href="index.html">&#9654; Rejouer l'entr&eacute;e</a></div>
 <div class="pied"><span class="matchbox" id="match">MATCH<b>--</b></span>
 <div id="replay"><strong>REPLAY !</strong>Le num&eacute;ro de match est tomb&eacute; juste. Votre partie gratuite : <span></span></div>
@@ -250,7 +263,12 @@ function fiche(i){var b=B[i],L=[],th=null;
  if(b.mc&&b.mc.length)li('Machines où elle est montée d\'origine',b.mc.join('<br>'));
  $('fbt').textContent='FICHE '+b.r;
  var ph='images/bobines/'+b.r.replace(/\//g,'_')+'.jpg';
- $('fbc').innerHTML='<table>'+L.join('')+'</table><div class="photo"><img src="'+ph+'" alt="Bobine '+b.r+'" onerror="this.parentNode.style.display=\'none\'"></div><div class="actions"><button class="bt" id="fbv">Vérifier une mesure</button><button class="bt" id="fbe">Chercher des équivalences</button></div>';
+ $('fbc').innerHTML='<table>'+L.join('')+'</table><div class="photo"><img src="'+ph+'" alt="Bobine '+b.r+'" onerror="this.parentNode.style.display=\'none\'"></div><div class="actions"><button class="bt" id="fbv">Vérifier une mesure</button><button class="bt" id="fbe">Chercher des équivalences</button><br><button class="bt" id="fbp">&#128424; Imprimer la fiche</button><a class="bt" id="fbl" style="display:inline-block;text-decoration:none">&#127991; Imprimer l\'étiquette</a></div>';
+ $('fbl').href='etiquettes.html?l1='+encodeURIComponent(b.r)+'&l2='+encodeURIComponent((b.w?b.w+' · ':'')+b.v.map(g).join(' / ')+' Ω')+'&l3='+encodeURIComponent('compatible '+b.m.split(' /')[0]);
+ $('fbp').onclick=function(){var d=$('impfiche');if(!d){d=document.createElement('div');d.id='impfiche';document.body.appendChild(d)}
+  d.innerHTML='<h1>Bobine '+b.r+'</h1><table>'+L.join('').replace(/<span class="ok">|<\/span>/g,'')+'</table>'+(document.querySelector('#fbc .photo').style.display!='none'?'<img src="'+ph+'" onerror="this.remove()">':'')+'<p class="pied">Toussu Experience — toussu-dev.github.io/bobines.html?ref='+encodeURIComponent(b.r)+' — valeurs de référence : voir la page pour leur origine et leur fiabilité.</p>';
+  try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'impression-fiche/'+b.r,title:'Impression fiche bobine',event:true})}catch(e){}
+  document.body.classList.add('pf');setTimeout(function(){window.print()},150)};
  $('fbv').onclick=function(){vm.value=b.m;remplir();vr.value=i;verif();$('fb').classList.remove('on');location.hash='verif';$('vv').focus()};
  $('fbe').onclick=function(){em.value='ref';emq.value=b.m;eref();erf.value=i;equiv();$('fb').classList.remove('on');location.hash='equiv'};
  $('fb').classList.add('on')}
@@ -258,6 +276,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 $('fb').querySelector('.ferme').onclick=function(){$('fb').classList.remove('on')};
 $('fb').addEventListener('click',function(e){if(e.target===$('fb'))$('fb').classList.remove('on')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')$('fb').classList.remove('on')});
+window.addEventListener('afterprint',function(){document.body.classList.remove('pf')});
+(function(){var r=new URLSearchParams(location.search).get('ref');if(!r)return;var k=r.toUpperCase().replace(/[^A-Z0-9]/g,'');if(IDX[k]!=null)fiche(IDX[k])})();
 /* ---- tableau ---- */
 var fm=$('fm'),mf='',tri='',sens=1;
 ['Toutes'].concat(marques).forEach(function(m,i){var a=document.createElement('button');a.className='bt'+(i?'':' on');a.innerHTML=m+' <small>('+(i?B.filter(function(b){return b.m===m}).length:B.length)+')</small>';a.onclick=function(){mf=i?m:'';fm.querySelectorAll('.bt').forEach(function(x){x.classList.remove('on')});a.classList.add('on');table()};fm.appendChild(a)});
