@@ -48,11 +48,11 @@
 </div>
 <div class="grille">
 <label>LOGO<input id="lg" type="checkbox" checked style="width:22px;height:22px"></label>
-<label>CHOIX DU LOGO<select id="choixlogo"><option value="logos/williams.svg">Williams</option><option value="logos/bally.svg">Bally</option><option value="logos/gottlieb.svg">Gottlieb</option><option value="logos/data-east.svg">Data East</option><option value="logos/stern.svg">Stern</option><option value="logos/sega.svg">Sega</option><option value="logos/capcom.svg">Capcom</option><option value="logos/zaccaria.svg">Zaccaria</option></select></label>
+<label>CHOIX DU LOGO<select id="choixlogo"><option value="logos/logo-williams-bobine.svg">Williams</option><option value="logos/bally.svg">Bally</option><option value="logos/gottlieb.svg">Gottlieb</option><option value="logos/data-east.svg">Data East</option><option value="logos/stern.svg">Stern</option><option value="logos/sega.svg">Sega</option><option value="logos/capcom.svg">Capcom</option><option value="logos/zaccaria.svg">Zaccaria</option></select></label>
 <label>TAILLE DU LOGO<input id="tl" type="range" min="6" max="18" step="0.5" value="11" style="width:100px"></label>
 <label>COULEUR DU TEXTE<input id="lc" type="checkbox" checked style="width:22px;height:22px" title="Repeindre le logo dans la couleur du texte"></label>
 </div>
-<p class="info" id="infologo">Logo : choisissez la marque, la page va chercher le fichier correspondant dans le dossier logos du site (par exemple logos/williams.svg). « Couleur du texte » repeint le logo dans la même couleur que le texte.</p>
+<p class="info" id="infologo">Logo : choisissez la marque, la page va chercher le fichier correspondant dans le dossier logos du site (par exemple logos/logo-williams-bobine.svg). « Couleur du texte » repeint le logo dans la même couleur que le texte.</p>
 <div class="grille">
 <label>FOND<span class="nuancier" id="nf"></span></label><label>&nbsp;<input type="color" id="cf" value="#f2d21b"></label>
 <label>TEXTE<span class="nuancier" id="nt"></span></label><label>&nbsp;<input type="color" id="ct" value="#1e1e1e"></label>
@@ -74,7 +74,7 @@ nuancier('nf',Object.keys(TEINTES).map(function(k){return TEINTES[k]}),'cf');nua
 var NS='http://www.w3.org/2000/svg';
 function txt(svg,s,x,y,size,fam,wt,col,rot,maxlen){if(!s)return;var t=document.createElementNS(NS,'text');t.textContent=s;t.setAttribute('x',0);t.setAttribute('y',0);t.setAttribute('font-size',size);t.setAttribute('font-family',fam);t.setAttribute('font-weight',wt);t.setAttribute('fill',col);t.setAttribute('text-anchor','middle');t.setAttribute('dominant-baseline','central');t.setAttribute('transform','translate('+x+' '+y+') rotate('+rot+')');svg.appendChild(t);
  var L=mesure(s,size,fam,wt);if(L>maxlen){t.setAttribute('textLength',maxlen);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}
-var LOGO_DEFAUT='logos/williams.svg';var LOGO=LOGO_DEFAUT;
+var LOGO_DEFAUT='logos/logo-williams-bobine.svg';var LOGO=LOGO_DEFAUT;
 (function(){var im=new Image();im.onload=function(){dessine()};im.onerror=function(){if(LOGO===LOGO_DEFAUT){$('infologo').textContent='Logo introuvable : vérifiez que le fichier '+LOGO_DEFAUT+' est bien sur le site, dans le dossier logos à côté de cette page.'}};im.src=LOGO_DEFAUT})();
 function logo(svg,x,y,size,col,rot){if(!LOGO)return;var g=document.createElementNS(NS,'g');g.setAttribute('transform','translate('+x+' '+y+') rotate('+rot+')');svg.appendChild(g);
  var im=document.createElementNS(NS,'image');im.setAttribute('href',LOGO);im.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',LOGO);im.setAttribute('x',-size/2);im.setAttribute('y',-size/2);im.setAttribute('width',size);im.setAttribute('height',size);im.setAttribute('preserveAspectRatio','xMidYMid meet');
