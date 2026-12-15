@@ -22,7 +22,7 @@ h1{font-size:16pt;color:#8080c0;text-decoration:none;margin:22px 0 10px}
 h3{font-size:11pt;color:#8080c0;text-decoration:none;margin:18px 0 6px}
 p,li{font-size:11pt;line-height:1.45;color:#d0d0d0}
 .g{text-align:left}
-b{color:#ffff80}
+b{color:#ffff80}a b{color:inherit}
 .travaux{border:1px dashed #ff8040;color:#ff8040;padding:6px;margin:8px auto 14px;width:70%;font-weight:bold}
 table.liste{border-collapse:collapse;width:100%;margin:8px 0;text-align:left;font-size:10.5pt}
 table.liste td,table.liste th{border:1px solid #333;padding:6px;vertical-align:top;background:rgba(0,0,40,.55)}

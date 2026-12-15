@@ -46,9 +46,10 @@ function laDate(t){var m=/(\d{1,2})(?:er)?\s+([a-zéû]+)\.?\s+(\d{4})/i.exec(t|
 function expire(racine){var lim=Date.now()-7*864e5;(racine||document).querySelectorAll('.nouv').forEach(function(n){
  var c=n.closest('tr'),d=c?c.querySelector('td'):null;if(!d){c=n.closest('.nv');d=c?c.querySelector('.d'):null}
  var dt=d?laDate(d.textContent):null;if(dt&&dt.getTime()<lim)n.parentNode.removeChild(n)})}
-function synchro(){var cibles=document.querySelectorAll('[data-journal]');if(!cibles.length||!window.fetch||!window.DOMParser)return;
+function synchro(){var cibles=document.querySelectorAll('[data-journal]'),der=document.querySelector('[data-journal-dernier]');if((!cibles.length&&!der)||!window.fetch||!window.DOMParser)return;
  fetch('nouveautes.html',{cache:'no-cache'}).then(function(r){return r.ok?r.text():null}).then(function(t){if(!t)return;
   var doc=new DOMParser().parseFromString(t,'text/html'),lignes=[].slice.call(doc.querySelectorAll('table.liste tr')).filter(function(r){return r.querySelector('td')});if(!lignes.length)return;
+  if(der){var t0=lignes[0].querySelectorAll('td');if(t0.length>1){var tx=t0[1].textContent.replace(/NOUVEAU\s*!/,'').replace(/\s+/g,' ').trim(),p=tx.search(/[.:;](\s|$)/);if(p>0)tx=tx.slice(0,p);if(tx.length>110)tx=tx.slice(0,107)+'...';der.textContent='Dernière nouveauté ('+t0[0].textContent.trim()+') : '+(/^(Le|La|Les|Un|Une|Dans|Sur|Nouvelle|Nouveau|Nouvelles)\b/.test(tx)?tx.charAt(0).toLowerCase()+tx.slice(1):tx)}}
   cibles.forEach(function(c){var nb=+c.getAttribute('data-journal')||3,h='';
    lignes.slice(0,nb).forEach(function(r){var td=r.querySelectorAll('td');if(td.length<2)return;
     if(c.tagName==='TABLE')h+='<tr><td>'+td[0].innerHTML+'</td><td>'+td[1].innerHTML+'</td></tr>';
