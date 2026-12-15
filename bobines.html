@@ -6,7 +6,7 @@
 .menuh a:hover{color:#ffff80;box-shadow:0 0 8px #8080c0}.menuh a.ici{color:#ffff80;border-color:#ffff80}
 .menuh a.retour,.menuh a.retour:visited{background:linear-gradient(#5a5a5a,#1e1e1e);border-color:#888}
 .seul{max-width:980px;margin:0 auto;padding:0 16px 20px;text-align:center}
-h2.titre{font:bold 22pt Arial,sans-serif;letter-spacing:2px;color:#ffd84a;text-shadow:0 0 8px #a07000,2px 2px 0 #000;margin:10px 0 18px;text-decoration:none}
+h1.titre,h2.titre{font:bold 22pt Arial,sans-serif;letter-spacing:2px;color:#ffd84a;text-shadow:0 0 8px #a07000,2px 2px 0 #000;margin:10px 0 18px;text-decoration:none}
 
 
 /* cadre riveté */
@@ -94,6 +94,8 @@ a.lien,a.lien:visited{color:#ffff80;font-weight:bold;text-decoration:none;border
 <div class="menuh"><a class="retour" href="accueil.html">&#9664; Accueil</a><a class="retour" href="atelier.html">L'atelier</a><a href="etiquettes.html">Étiquettes</a><a href="#verif">Vérifier une mesure</a><a href="#equiv">Équivalences</a><a href="#liste">Le tableau</a><a href="#calcul">Bobine inconnue</a><a href="#mesflips">Mes flippers</a><a href="#conseils">Bien mesurer</a><a href="documents.html">Documentation</a></div>
 <div class="seul"><h1 class="titre">Valeurs ohmiques des bobines de flipper</h1>
 <p class="intro">Une bobine qui chauffe, un batteur mou, un bumper qui ne tape plus&hellip; Le premier réflexe, c'est l'ohmmètre. Cette page vous aide à comparer votre mesure à la valeur de référence, à trouver une bobine équivalente, et à retrouver une bobine inconnue. <b>Cliquez sur une référence</b> pour ouvrir sa fiche.<br><span style="font-size:9.5pt;color:#a0a0c0">Ce sont des valeurs constructeur, et chacune a été contrôlée deux fois : par une deuxième documentation, ou par le calcul à partir du fil et des spires. Celles qui ne passaient pas le contrôle ont été retirées.</span></p>
+
+<div class="ligne" id="rapide"><label>CHERCHER UNE RÉFÉRENCE DANS LE TABLEAU<input id="q0" placeholder="ex. AE-26-1200 ou 26-1200" style="width:260px" title="Tapez puis Entrée : la page descend au tableau"></label><button class="bt" id="q0go">Chercher</button></div>
 
 <div class="machine" id="verif"><i class="r1"></i><i class="r2"></i><h3>&#9889; VÉRIFIER UNE MESURE</h3>
 <div class="ligne">
@@ -204,6 +206,7 @@ var tl1=el('text',{x:22,y:178,'font-size':9,'font-family':'Arial',fill:'#555'});
 var tl2=el('text',{x:308,y:178,'text-anchor':'end','font-size':9,'font-family':'Arial',fill:'#555'});tl2.textContent='TROP HAUT';
 var aig=el('line',{x1:cx,y1:cy,x2:cx,y2:cy-R+4,stroke:'#000','stroke-width':2.2,'stroke-linecap':'round'});
 el('circle',{cx:cx,cy:cy,r:9,fill:'#333',stroke:'#000'});
+aig.style.transition='opacity .3s';aig.style.opacity='0';
 var aCur=-62,aBut=-62;
 function anim(){aCur+=(aBut-aCur)*.12+(Math.random()-.5)*.25*(Math.abs(aBut-aCur)>.5?1:0);aig.setAttribute('transform','rotate('+aCur+' '+cx+' '+cy+')');requestAnimationFrame(anim)}anim();
 
@@ -212,7 +215,7 @@ var vm=$('vm'),vr=$('vr'),ol=false;
 marques.forEach(function(m){var o=document.createElement('option');o.textContent=m;vm.appendChild(o)});
 function remplir(){vr.innerHTML='';B.forEach(function(b,i){if(b.m!==vm.value)return;var o=document.createElement('option');o.value=i;o.textContent=b.r+(b.role?'  — '+b.role:'');vr.appendChild(o)});verif()}
 function cand(b){if(b.v.length<2)return[[b.v[0],'la valeur normale']];return[[b.v[0],"l'enroulement de puissance"],[b.v[1],"l'enroulement de maintien (seul ou avec la puissance)"]]}
-function lampe(c,t){var l=$('lamp');l.className='insert '+c;l.textContent=t}
+function lampe(c,t){var l=$('lamp');l.className='insert '+c;l.textContent=t;aig.style.opacity=(c==='eteint')?'0':'1'}
 function verif(){var b=B[vr.value];if(!b)return;var c=cand(b);
  $('vatt').innerHTML='Valeur'+(c.length>1?'s':'')+' normale'+(c.length>1?'s':'')+' : '+c.map(function(x){return '<b>'+g(x[0])+' Ω</b> ('+x[1].replace('la valeur normale','un seul enroulement').replace("l'enroulement de ",'')+')'}).join(' &mdash; ');
  if(ol){aBut=62;lampe('rouge','COUPÉE');$('vtxt').innerHTML="L'appareil ne mesure rien : le circuit est <b>ouvert</b>. Fil cassé, cosse dessoudée ou bobine grillée. Contrôlez d'abord les soudures sur les cosses.";return}
@@ -291,7 +294,9 @@ function table(){var q=$('q').value.toLowerCase().replace(/[\s.\/-]/g,''),ft=$('
  if(act.length)$('efface').onclick=function(){mf='';$('q').value='';$('ft').value='';fm.querySelectorAll('.bt').forEach(function(x,j){x.classList.toggle('on',j==0)});table()};
  $('tab').querySelectorAll('th[data-k]').forEach(function(th){th.classList.toggle('trie',th.dataset.k===tri);th.classList.toggle('desc',th.dataset.k===tri&&sens<0)});
  etiq($('tab'))}
-$('q').oninput=table;$('ft').onchange=table;
+$('q').oninput=table;
+function rapide(){var v=$('q0').value.trim();if(!v)return;$('q').value=v;table();$('liste').scrollIntoView({behavior:'smooth'})}
+$('q0go').onclick=rapide;$('q0').addEventListener('keydown',function(e){if(e.key==='Enter')rapide()});$('ft').onchange=table;
 $('tab').querySelectorAll('th[data-k]').forEach(function(th){th.onclick=function(){var k=th.dataset.k;sens=tri===k?-sens:1;tri=k;table()}});
 table();
 

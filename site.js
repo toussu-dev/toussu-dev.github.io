@@ -38,3 +38,23 @@ document.addEventListener('DOMContentLoaded',function(){
  else{rouleaux(0);match()}
 });
 })();
+
+/* journal : NOUVEAU ! s'efface seul apres 7 jours ; Quoi de neuf ? recopie les dernieres lignes du journal */
+(function(){
+var MOIS={janv:0,jan:0,'févr':1,fevr:1,'fév':1,fev:1,mars:2,avr:3,mai:4,juin:5,juil:6,'août':7,aout:7,sept:8,oct:9,nov:10,'déc':11,dec:11};
+function laDate(t){var m=/(\d{1,2})(?:er)?\s+([a-zéû]+)\.?\s+(\d{4})/i.exec(t||'');if(!m)return null;var k=m[2].toLowerCase();if(!(k in MOIS))return null;return new Date(+m[3],MOIS[k],+m[1])}
+function expire(racine){var lim=Date.now()-7*864e5;(racine||document).querySelectorAll('.nouv').forEach(function(n){
+ var c=n.closest('tr'),d=c?c.querySelector('td'):null;if(!d){c=n.closest('.nv');d=c?c.querySelector('.d'):null}
+ var dt=d?laDate(d.textContent):null;if(dt&&dt.getTime()<lim)n.parentNode.removeChild(n)})}
+function synchro(){var cibles=document.querySelectorAll('[data-journal]');if(!cibles.length||!window.fetch||!window.DOMParser)return;
+ fetch('nouveautes.html',{cache:'no-cache'}).then(function(r){return r.ok?r.text():null}).then(function(t){if(!t)return;
+  var doc=new DOMParser().parseFromString(t,'text/html'),lignes=[].slice.call(doc.querySelectorAll('table.liste tr')).filter(function(r){return r.querySelector('td')});if(!lignes.length)return;
+  cibles.forEach(function(c){var nb=+c.getAttribute('data-journal')||3,h='';
+   lignes.slice(0,nb).forEach(function(r){var td=r.querySelectorAll('td');if(td.length<2)return;
+    if(c.tagName==='TABLE')h+='<tr><td>'+td[0].innerHTML+'</td><td>'+td[1].innerHTML+'</td></tr>';
+    else h+='<div class="nv"><span class="d">'+td[0].innerHTML+'</span> '+td[1].innerHTML+'</div>'});
+   if(!h)return;if(c.tagName==='TABLE'){var e=c.querySelector('tr');c.innerHTML='';if(e)c.appendChild(e);c.insertAdjacentHTML('beforeend',h)}else c.innerHTML=h;
+   expire(c)})}).catch(function(){})}
+function go(){expire(document);synchro()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
