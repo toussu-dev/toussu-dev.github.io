@@ -107,9 +107,9 @@
 
 <h3>Quoi de neuf ?</h3>
 <div id="journal3" data-journal="3">
+<div class="nv"><span class="d">16 d&eacute;c. 2026</span> <span class="nouv">NOUVEAU !</span> Mon <a href="banc-6803.html">banc de test 6803</a> a sa page : un Arduino Mega, un &eacute;cran d'Ender 3 et une EPROM de test pour contr&ocirc;ler les cartes CPU Bally 6803. Deux cartes de mon <a href="flippers/escape-from-the-lost-world.html">Escape from the Lost World</a> tournent de nouveau.</div>
 <div class="nv"><span class="d">15 d&eacute;c. 2026</span> <span class="nouv">NOUVEAU !</span> Le site devient plus simple &agrave; utiliser. Sur la page d'<a href="index.html">entr&eacute;e</a>, un bouton pour entrer tout de suite, sans le son. Les <a href="etiquettes.html">&eacute;tiquettes de bobines</a> proposent le choix du logo de la marque (Williams pour l'instant, les autres arrivent). La page des <a href="bobines.html">bobines</a> a sa recherche en haut de page. Le <a href="registre.html">registre</a> est plus clair et accueille mon Space Hawks. La Documentation est accessible depuis plus de pages.</div>
 <div class="nv"><span class="d">14 d&eacute;c. 2026</span> <span class="nouv">NOUVEAU !</span> Le manuel du <a href="flippers/space-hawks.html#documentation">Space Hawks</a> passe en <b>version 2.6</b> : chaque information indique sa source, ce qui n'est pas v&eacute;rifi&eacute; est marqu&eacute; comme tel, et plusieurs erreurs de la v24 sont corrig&eacute;es (U2/U6 invers&eacute;es, fusibles de la PM 148.2).</div>
-<div class="nv"><span class="d">14 d&eacute;c. 2026</span> <span class="nouv">NOUVEAU !</span> Sur la page du <a href="flippers/space-hawks.html#documentation">Space Hawks</a> : les ROM d'origine du jeu et de la carte son, avec leurs empreintes, et le programme d&eacute;j&agrave; coup&eacute; en deux 2732 (U2 et U6) pour se passer de la carte MEM EX&nbsp;3. Attention, le manuel v24 donnait U2 et U6 &agrave; l'envers.</div>
 </div>
 <p style="text-align:right;margin:6px 0 0"><a href="nouveautes.html"><b>Tout le journal &raquo;</b></a></p>
 </div>
@@ -119,6 +119,7 @@
 <div id="tiltmsg">TILT</div>
 <script>(function(){var f=window.TOUSSU_FAITS||[];var e=document.getElementById("savez");if(e&&f.length)e.innerHTML=f[Math.floor(Math.random()*f.length)]})();</script>
 <script src="site.js"></script>
+<script>/* entrer sans le son : le choix est retenu sur tout le site */document.querySelectorAll('a.z-sansson,.direct a').forEach(function(l){l.addEventListener('click',function(){try{localStorage.setItem('toussu_son','0')}catch(e){}})});</script>
 <script>(function(){
 var T=window.TOUSSU||{},son=document.getElementById('bienvenue'),st=document.getElementById('bstart'),la=document.getElementById('blaunch'),
 fe=document.getElementById('fente'),re=document.getElementById('retour'),cr=document.getElementById('credit'),pi=document.getElementById('piece'),

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Banc de test Arduino pour carte CPU Bally 6803 — Toussu Experience</title>
+<meta name="description" content="Mon banc de test pour cartes CPU de flipper Bally 6803 : Arduino Mega, écran d'Ender 3 et EPROM de test en U3. Ce qu'il teste, comment il se branche, ce qu'il ne teste pas.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"><script src="faits.js"></script><style>.menuh{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px 0 12px}
+.menuh a,.menuh a:visited,.menuh a.btn{flex:0 1 auto;min-width:76px;margin:0;display:inline-block;padding:4px 8px;font:bold 10.5px Arial,sans-serif;color:#d0d0d0;text-decoration:none;text-transform:uppercase;letter-spacing:.5px;text-align:center;white-space:nowrap;background:linear-gradient(#3a3a7a,#0a0a30);border:1px solid #6a6ab0;border-radius:2px;box-shadow:none}
+.menuh a:hover{color:#ffff80;box-shadow:0 0 8px #8080c0}.menuh a.ici{color:#ffff80;border-color:#ffff80}
+.menuh a.retour,.menuh a.retour:visited{background:linear-gradient(#5a5a5a,#1e1e1e);border-color:#888}
+.web{font-size:9.5pt;color:#a0a0c0;margin:-6px 0 12px;text-align:center}.web a{margin:0 4px}
+.seul{max-width:900px;margin:0 auto;padding:0 20px 20px;text-align:center}
+</style></head>
+<body><div class="page">
+<div class="haut"><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."><a class="ban" href="accueil.html"><b>TOUSSU EXPERIENCE</b><i>FLIPPERS &bull; &Eacute;LECTRONIQUE &bull; NEED FOR SPEED IV</i></a><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."></div>
+<div class="menuh"><a class="retour" href="accueil.html">&#9664; Accueil</a><a class="retour" href="developpement.html">D&eacute;veloppement</a><a href="atelier.html">L'atelier</a><a href="flippers/escape-from-the-lost-world.html">Escape from the Lost World</a><a href="documents.html#d-escape-from-the-lost-world">Manuel 6803</a></div>
+<div class="web">Sur le web : <a href="https://www.flipperfrance.com/threads/carte-bally-6803-hs.23541/page-5" target="_blank">Le sujet sur FlipperFrance</a></div>
+<div class="seul"><div class="slogan">Fait maison, &agrave; partir d'un Arduino</div><h1>Le banc de test 6803</h1>
+<div class="fiche"><table><tr><td class="k">Sert &agrave;</td><td>Tester les cartes CPU Bally 6803 sur l'&eacute;tabli</td></tr><tr><td class="k">Cerveau</td><td>Arduino Mega</td></tr><tr><td class="k">&Eacute;cran</td><td>Celui d'une vieille imprimante 3D Ender 3</td></tr><tr><td class="k">Bo&icirc;te</td><td>Imprim&eacute;e en 3D, 23 heures d'impression</td></tr><tr><td class="k">&Eacute;tat</td><td>Il marche, et je continue de l'am&eacute;liorer</td></tr></table></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0"><figure style="margin:0;flex:1 1 300px;max-width:380px"><a href="images/banc6803_boite.jpg" target="_blank"><img src="images/banc6803_boite.jpg" alt="Le banc devant une carte 6803" loading="lazy" style="width:100%;height:300px;object-fit:contain;background:#000;border:1px solid #404080"></a><figcaption style="font-size:9pt;color:#c0c0c0">Le banc devant une carte 6803</figcaption></figure><figure style="margin:0;flex:1 1 300px;max-width:380px"><a href="images/banc6803_ecran.jpg" target="_blank"><img src="images/banc6803_ecran.jpg" alt="L'&eacute;cran au d&eacute;marrage" loading="lazy" style="width:100%;height:300px;object-fit:contain;background:#000;border:1px solid #404080"></a><figcaption style="font-size:9pt;color:#c0c0c0">L'&eacute;cran au d&eacute;marrage</figcaption></figure></div>
+<div class="g"><p>Pour r&eacute;parer les cartes de mon <a href="flippers/escape-from-the-lost-world.html">Escape from the Lost World</a>, je me suis fabriqu&eacute; un banc de test. On met une <b>EPROM de test</b> &agrave; la place de la ROM de jeu, la carte se teste toute seule, et l'&eacute;cran affiche le r&eacute;sultat en clair.</p></div>
+<h3>Le banc en marche</h3>
+<video class="ph" style="width:640px;max-width:100%" controls preload="none" poster="images/banc6803_video.jpg"><source src="videos/Banc_6803.mp4" type="video/mp4"></video>
+<p style="font-size:9pt;color:#808080">Deux minutes et demie, plusieurs tours de test (novembre 2026).</p>
+<h3>Comment &ccedil;a se branche</h3>
+<div class="g"><ul><li>L'EPROM de test, grav&eacute;e sur une <b>27128</b>, se met en <b>U3</b>.</li>
+<li><b>Deux fils</b> vont de la carte au banc : J2 broche 2, &agrave; travers une r&eacute;sistance de 1&nbsp;k&Omega;, et la masse.</li>
+<li>La carte est aliment&eacute;e &agrave; part, en <b>5&nbsp;V et en 12&nbsp;V</b>. Sans le 12&nbsp;V, elle ne d&eacute;marre pas.</li></ul>
+<p><b>Attention :</b> la carte se teste seule sur l'&eacute;tabli, jamais dans le flipper avec ses connecteurs en place. Une EPROM de test peut activer trop de bobines en m&ecirc;me temps.</p></div>
+<h3>Ce qu'il teste</h3>
+<table class="liste"><tr><th width="38%">Partie</th><th>Le test</th></tr>
+<tr><td><b>RAM interne du 6803</b></td><td>La petite m&eacute;moire dans le processeur</td></tr>
+<tr><td><b>RAM U4</b></td><td>Les donn&eacute;es, les adresses, et les 2048 cases une par une</td></tr>
+<tr><td><b>Les deux PIA</b></td><td>U7 et U8, les circuits d'entr&eacute;es et de sorties</td></tr>
+<tr><td><b>ROM de jeu U2</b></td><td>Sa somme de contr&ocirc;le</td></tr>
+<tr><td><b>Passage par z&eacute;ro</b></td><td>Le signal du secteur</td></tr>
+<tr><td><b>Matrice des contacts</b></td><td>Sur J4, en fermant les contacts &agrave; la main pour l'instant</td></tr>
+<tr><td><b>Commandes des bobines</b></td><td>Les 16 commandes, l'une apr&egrave;s l'autre. Le num&eacute;ro s'affiche, et on contr&ocirc;le la sortie &agrave; la sonde</td></tr></table>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0"><figure style="margin:0;flex:1 1 200px;max-width:280px"><a href="images/banc6803_pia.jpg" target="_blank"><img src="images/banc6803_pia.jpg" alt="Le test des deux PIA" loading="lazy" style="width:100%;height:200px;object-fit:contain;background:#000;border:1px solid #404080"></a><figcaption style="font-size:9pt;color:#c0c0c0">Le test des deux PIA</figcaption></figure><figure style="margin:0;flex:1 1 200px;max-width:280px"><a href="images/banc6803_bobine.jpg" target="_blank"><img src="images/banc6803_bobine.jpg" alt="Les commandes de bobines d&eacute;filent" loading="lazy" style="width:100%;height:200px;object-fit:contain;background:#000;border:1px solid #404080"></a><figcaption style="font-size:9pt;color:#c0c0c0">Les commandes de bobines d&eacute;filent</figcaption></figure><figure style="margin:0;flex:1 1 200px;max-width:280px"><a href="images/banc6803_bilan.jpg" target="_blank"><img src="images/banc6803_bilan.jpg" alt="Le bilan du tour" loading="lazy" style="width:100%;height:200px;object-fit:contain;background:#000;border:1px solid #404080"></a><figcaption style="font-size:9pt;color:#c0c0c0">Le bilan du tour</figcaption></figure></div>
+<div class="g"><p>&Agrave; la fin, il fait le bilan et recommence en comptant les tours. C'est pratique pour les pannes qui n'arrivent qu'&agrave; chaud ou &agrave; froid. Sur le bilan, un tiret veut dire &laquo;&nbsp;pas test&eacute;&nbsp;&raquo; : ROM U2 absente, par exemple, ou pas de transformateur branch&eacute;.</p></div>
+<h3>Et si la carte ne d&eacute;marre pas du tout ?</h3>
+<div class="g"><p>Il y a une deuxi&egrave;me EPROM, la <b>ROM NOP</b>. Elle ne fait rien d'autre que d&eacute;rouler les adresses, comme un compteur. &Agrave; la <b>sonde logique</b>, on cherche alors la ligne qui ne bouge pas. C'est comme &ccedil;a que j'ai trouv&eacute; les pistes coup&eacute;es cach&eacute;es sous les supports de ma carte rong&eacute;e par l'acide.</p></div>
+<h3>Ce qu'il ne teste pas</h3>
+<div class="g"><ul><li>La <b>ROM de jeu U3</b> : l'EPROM de test prend sa place. Elle se v&eacute;rifie au programmateur.</li>
+<li>La partie puissance avec de vraies lampes et de vraies bobines : c'est pour plus tard.</li></ul>
+<p>Le banc aide &agrave; trouver la panne. &laquo;&nbsp;0 d&eacute;faut&nbsp;&raquo; veut dire qu'aucun de ses tests n'a trouv&eacute; de d&eacute;faut, pas que la carte est garantie bonne.</p></div>
+<h3>Ce qu'il a d&eacute;j&agrave; fait</h3>
+<div class="g"><ul><li><b>Carte 1</b>, celle d'origine : 0 d&eacute;faut au banc (novembre 2026). Sa partie puissance reste &agrave; r&eacute;parer.</li>
+<li><b>Carte 2</b>, rong&eacute;e par l'acide : elle ne d&eacute;marrait plus du tout. Elle tourne de nouveau depuis novembre 2026.</li></ul></div>
+<a href="images/banc6803_carte2.jpg" target="_blank"><img class="ph" src="images/banc6803_carte2.jpg" alt="La carte 2 rong&eacute;e par l'acide, avant et apr&egrave;s r&eacute;paration" loading="lazy"></a>
+<h3>La suite</h3>
+<div class="g"><p>Une <b>carte d'interface</b> est en pr&eacute;paration : le banc fermera les contacts tout seul, et la carte CPU se branchera avec ses connecteurs d'origine. Je partagerai les fichiers quand tout sera fini et test&eacute;.</p>
+<p style="font-size:9.5pt;color:#a0a0c0">Conception, c&acirc;blage et essais : Toussu. Programmes &eacute;crits avec l'aide de Claude (une IA), &agrave; partir de l'EPROM de test de L&eacute;on Borr&eacute; et de la version de Scott Charles. Merci &agrave; David, de FlipperFrance, pour sa remarque sur la ROM NOP.</p></div>
+<a class="gros" href="telechargements/Manuel_reparation_CPU_Bally_6803.pdf" download>&#11015; Le manuel de r&eacute;paration 6803</a>
+</div>
+<div class="basnav"><a class="btn" href="accueil.html">&#9664; Retour &agrave; l'accueil</a><a class="btn" href="#">&#9650; Haut de page</a><a class="btn" href="index.html">&#9654; Rejouer l'entr&eacute;e</a></div>
+<div class="pied"><span class="matchbox" id="match">MATCH<b>--</b></span>
+<div id="replay"><strong>REPLAY !</strong>Le num&eacute;ro de match est tomb&eacute; juste. Votre partie gratuite : <span></span></div>
+Toussu Experience &mdash; site fait main &mdash; mise &agrave; jour d&eacute;cembre 2026</div>
+</div>
+<div id="tiltmsg">TILT</div>
+<script src="site.js"></script>
+<script>(function(){var n=0,t;document.querySelectorAll('.globe').forEach(function(g){g.addEventListener('click',function(){n++;clearTimeout(t);t=setTimeout(function(){n=0},900);if(n>=3){n=0;var p=document.querySelector('.page'),m=document.getElementById('tiltmsg');p.classList.remove('tilt');void p.offsetWidth;p.classList.add('tilt');m.style.display='block';setTimeout(function(){m.style.display='none'},2500)}})})})();</script>
+</body></html>
