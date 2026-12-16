@@ -37,7 +37,7 @@
 <div class="haut"><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."><a class="ban" href="accueil.html"><b>TOUSSU EXPERIENCE</b><i>FLIPPERS &bull; &Eacute;LECTRONIQUE &bull; NEED FOR SPEED IV</i></a><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."></div>
 <div class="menuh"><a class="retour" href="accueil.html">&#9664; Accueil</a><a class="retour" href="atelier.html">L'atelier</a><a href="bobines.html">Valeurs des bobines</a></div>
 <div class="seul"><div class="slogan">Une étiquette propre pour une bobine fatiguée</div><h1>Étiquettes de bobines</h1>
-<div class="g"><p>Quand l'étiquette d'une bobine est usée ou illisible, on peut en imprimer une neuve. Tapez le texte, réglez la couleur et la police, vérifiez l'aperçu, puis imprimez. La bande fait 200&nbsp;mm de long, comme une étiquette d'origine. Ce sont des étiquettes <b>compatibles</b> : elles reprennent les informations et le code couleur. Vous pouvez y ajouter le logo d'une marque ou votre propre logo.</p></div>
+<div class="g"><p style="text-align:center">Tapez le texte, choisissez les couleurs, imprimez. Étiquettes <b>compatibles</b>, bande de 200&nbsp;mm.</p></div>
 <div class="et">
 <div class="grille">
 <label>LIGNE 1 (référence)<input id="l1" value="AE-26-1200" style="width:170px"></label>
@@ -46,26 +46,29 @@
 </div>
 <div class="grille">
 <label>POLICE<select id="po"><option value="'Arial Narrow',Arial,sans-serif|bold">Arial Narrow gras</option><option value="Arial,Helvetica,sans-serif|bold">Arial gras</option><option value="Impact,'Arial Black',sans-serif|normal">Impact</option><option value="'Courier New',Courier,monospace|bold">Courier gras</option><option value="Orbitron,Arial,sans-serif|900">Orbitron</option></select></label>
-<label>SENS<select id="se"><option value="v">Vertical (comme l'origine)</option><option value="h">Horizontal</option></select></label>
+<label>SENS<select id="se"><option value="v">Vertical</option><option value="h">Horizontal</option></select></label>
 <label>HAUTEUR (mm)<input id="ha" type="number" min="20" max="60" step="0.5" value="35" style="width:80px"></label>
 <label>RÉPÉTITIONS<input id="re" type="number" min="1" max="12" value="8" style="width:70px"></label>
 <label>TAILLE DU TEXTE<input id="ta" type="range" min="60" max="140" value="100" style="width:120px"></label>
 </div>
 <div class="grille">
 <label>LOGO<input id="lg" type="checkbox" style="width:22px;height:22px"></label>
-<label>CHOIX DU LOGO<span style="display:flex;align-items:center;gap:8px"><img id="aperculogo" alt="" style="width:34px;height:34px;object-fit:contain;background:#fff;border:1px solid #6a6ab0;border-radius:2px;padding:2px;opacity:0.25"><select id="choixlogo"><option value="" selected>Choisir un logo</option><option value="logos/williams.svg">Williams</option><option value="logos/williams-2.svg">Williams 2</option><option value="logos/williams-3.svg">Williams 3</option><option value="logos/bally.svg">Bally</option><option value="logos/gottlieb.svg">Gottlieb</option><option value="logos/data-east.svg">Data East</option><option value="logos/stern.svg">Stern</option><option value="logos/sega.svg">Sega</option><option value="logos/capcom.svg">Capcom</option><option value="logos/zaccaria.svg">Zaccaria</option></select></span></label>
+<label>CHOIX DU LOGO<span style="display:flex;align-items:center;gap:8px"><img id="aperculogo" alt="" style="width:34px;height:34px;object-fit:contain;background:#fff;border:1px solid #6a6ab0;border-radius:2px;padding:2px;opacity:0.25"><select id="choixlogo"><option value="" selected>Choisir un logo</option><option value="logos/williams.svg">Williams</option><option value="logos/williams-2.svg">Williams 2</option><option value="logos/williams-3.svg">Williams 3</option><option value="logos/bally.svg">Bally</option><option value="logos/bally-2.svg">Bally 2 (rouge)</option><option value="logos/bally-3.svg">Bally 3 (losange)</option><option value="logos/gottlieb.svg">Gottlieb</option><option value="logos/gottlieb-2.svg">Gottlieb 2 (D. Gottlieb &amp; Co.)</option><option value="logos/data-east.svg">Data East</option><option value="logos/stern.svg">Stern</option><option value="logos/stern-2.svg">Stern 2 (Pinball, Inc.)</option><option value="logos/alben.svg">Alben</option><option value="logos/sega.svg">Sega</option><option value="logos/capcom.svg">Capcom</option><option value="logos/zaccaria.svg">Zaccaria</option></select></span></label>
 <label>TAILLE DU LOGO<input id="tl" type="range" min="6" max="18" step="0.5" value="11" style="width:100px"></label>
-<label>COULEUR DU TEXTE<input id="lc" type="checkbox" checked style="width:22px;height:22px" title="Repeindre le logo dans la couleur du texte"></label>
+<label>POSITION DU LOGO<select id="ll"><option value="bas">En bas, dans son carré</option><option value="ligne1">En ligne 1 (logo long)</option><option value="gauche">Petit, à gauche de la ligne 1</option></select></label>
+<label>LOGO EN 1 COULEUR<input id="lc" type="checkbox" style="width:22px;height:22px" title="Repeindre le logo dans la couleur du texte"></label>
 </div>
 <p class="defile" id="defile"><span id="defiletxt"></span></p>
-<p class="info" id="infologo">Logo : choisissez la marque, la page va chercher le fichier correspondant dans le dossier logos du site (par exemple logos/williams.svg). « Couleur du texte » repeint le logo dans la même couleur que le texte.</p>
+<p class="info" id="infologo" style="text-align:center"></p>
+<p style="text-align:center;margin:0 0 12px"><button type="button" id="prop" title="Ouvre votre messagerie avec un message déjà prêt" style="padding:4px 12px;font:bold 10.5px Arial;letter-spacing:.5px;color:#d0d0d0;background:linear-gradient(#3a3a7a,#0a0a30);border:1px solid #6a6ab0;border-radius:2px;cursor:pointer">&#9993; PROPOSER UN LOGO</button></p>
+<p class="info" id="propsec" style="display:none;text-align:center">Rien ne s'est ouvert ? Contactez <b>Toussu</b> sur FlipperFrance.</p>
 <div class="grille">
 <label>FOND<span class="nuancier" id="nf"></span></label><label>&nbsp;<input type="color" id="cf" value="#f2d21b"></label>
 <label>TEXTE<span class="nuancier" id="nt"></span></label><label>&nbsp;<input type="color" id="ct" value="#1e1e1e"></label>
 </div>
 <p class="info" id="orig"></p>
 <div class="cadre"><svg id="apercu" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<p class="info">Aperçu à l'échelle de la bande (200 mm). À l'impression, choisissez <b>« Taille réelle »</b> ou <b>« 100 % »</b>, jamais « Ajuster à la page ». Un trait de contrôle de 100&nbsp;mm est imprimé sous la bande : mesurez-le avec une règle.</p>
+<p class="info" style="text-align:center">Imprimez en <b>« Taille réelle »</b> (100&nbsp;%). Le trait sous la bande doit mesurer 100&nbsp;mm.</p>
 <p style="text-align:center"><button class="gros" id="imp" style="background:#111;color:#ffe680;border:2px solid #ffe680">&#128424; IMPRIMER L'ÉTIQUETTE</button></p>
 <p id="compteur" style="text-align:center;font-style:italic;display:none"></p>
 </div></div>
@@ -81,7 +84,7 @@ var NS='http://www.w3.org/2000/svg';
 function txt(svg,s,x,y,size,fam,wt,col,rot,maxlen){if(!s)return;var t=document.createElementNS(NS,'text');t.textContent=s;t.setAttribute('x',0);t.setAttribute('y',0);t.setAttribute('font-size',size);t.setAttribute('font-family',fam);t.setAttribute('font-weight',wt);t.setAttribute('fill',col);t.setAttribute('text-anchor','middle');t.setAttribute('dominant-baseline','central');t.setAttribute('transform','translate('+x+' '+y+') rotate('+rot+')');svg.appendChild(t);
  var L=mesure(s,size,fam,wt);if(L>maxlen){t.setAttribute('textLength',maxlen);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}
 var LOGO=null,INFO_DEFAUT=$('infologo').textContent,CHARGE=0;
-function logoAbsent(apercu){LOGO=null;$('lg').checked=false;if(apercu){$('aperculogo').src=apercu;$('aperculogo').style.opacity='1'}else{$('aperculogo').style.opacity='0.25'}var marque=($('choixlogo').selectedOptions[0]||{}).text||'cette marque';$('infologo').textContent='Le logo « '+marque+' » n\'est pas encore disponible. Votre étiquette sera imprimée sans logo.';$('defiletxt').textContent='★ Logo « '+marque+' » pas encore disponible ★ En attendant, l\'étiquette s\'imprime proprement sans logo ★ Choisissez une autre marque ou décochez LOGO ★';$('defile').classList.add('vu');dessine()}
+function logoAbsent(apercu){LOGO=null;$('lg').checked=false;if(apercu){$('aperculogo').src=apercu;$('aperculogo').style.opacity='1'}else{$('aperculogo').src='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';$('aperculogo').style.opacity='0.25'}var marque=($('choixlogo').selectedOptions[0]||{}).text||'cette marque';$('infologo').textContent='Pas encore de logo « '+marque+' ». Vous l\'avez ? Proposez-le.';$('defiletxt').textContent='★ Logo « '+marque+' » pas encore disponible ★ En attendant, l\'étiquette s\'imprime proprement sans logo ★ Choisissez une autre marque ou décochez LOGO ★';$('defile').classList.add('vu');dessine()}
 function chargeLogo(url,secours){var n=++CHARGE,im=new Image(),urlFrais=url+'?v='+Date.now();
  function ok(){LOGO=urlFrais;$('aperculogo').src=urlFrais;$('aperculogo').style.opacity='1';$('lg').checked=true;$('infologo').textContent=INFO_DEFAUT;$('defile').classList.remove('vu');dessine()}
  im.onload=function(){if(n!==CHARGE)return;if(/\.svg$/i.test(url)&&window.fetch){fetch(urlFrais).then(function(r){return r.text()}).then(function(t){if(n!==CHARGE)return;if(t.indexOf('data-pas-de-logo')>=0)logoAbsent(urlFrais);else ok()}).catch(function(){if(n===CHARGE)ok()})}else ok()};
@@ -91,6 +94,7 @@ function logo(svg,x,y,size,col,rot){if(!LOGO)return;var g=document.createElement
  var im=document.createElementNS(NS,'image');im.setAttribute('href',LOGO);im.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',LOGO);im.setAttribute('x',-size/2);im.setAttribute('y',-size/2);im.setAttribute('width',size);im.setAttribute('height',size);im.setAttribute('preserveAspectRatio','xMidYMid meet');
  if($('lc').checked){var fid='f'+(++logo.n);var f=document.createElementNS(NS,'filter');f.setAttribute('id',fid);f.innerHTML='<feFlood flood-color="'+col+'"/><feComposite in2="SourceAlpha" operator="in"/>';g.appendChild(f);im.setAttribute('filter','url(#'+fid+')')}
  g.appendChild(im)}logo.n=0;
+function logoLong(svg,x,y,long,haut,col,rot){if(!LOGO)return;var g=document.createElementNS(NS,'g');g.setAttribute('transform','translate('+x+' '+y+') rotate('+rot+')');svg.appendChild(g);var im=document.createElementNS(NS,'image');im.setAttribute('href',LOGO);im.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',LOGO);im.setAttribute('x',-long/2);im.setAttribute('y',-haut/2);im.setAttribute('width',long);im.setAttribute('height',haut);im.setAttribute('preserveAspectRatio','xMidYMid meet');if($('lc').checked){var fid='f'+(++logo.n);var f=document.createElementNS(NS,'filter');f.setAttribute('id',fid);f.innerHTML='<feFlood flood-color="'+col+'"/><feComposite in2="SourceAlpha" operator="in"/>';g.appendChild(f);im.setAttribute('filter','url(#'+fid+')')}g.appendChild(im)}
 var CTX=document.createElement('canvas').getContext('2d');function mesure(s,size,fam,wt){CTX.font=wt+' '+(size*20)+'px '+fam;return CTX.measureText(s).width/20}
 function luminance(c){var n=parseInt(c.slice(1),16);function f(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)}return 0.2126*f(n>>16)+0.7152*f((n>>8)&255)+0.0722*f(n&255)}
 function contraste(a,b){var x=luminance(a),y=luminance(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)}
@@ -99,23 +103,37 @@ function bande(svg,ox,oy){
  var h=Math.min(60,Math.max(20,parseFloat(String($('ha').value).replace(',','.'))||35)),n=Math.min(12,Math.max(1,parseInt($('re').value)||8)),W=200;
  var po=$('po').value.split('|'),fam=po[0],wt=po[1],k=$('ta').value/100,fond=$('cf').value,col=$('ct').value,v=$('se').value=='v',avecLogo=$('lg').checked&&!!LOGO,tl=parseFloat($('tl').value)||11;
  var r=document.createElementNS(NS,'rect');r.setAttribute('x',ox);r.setAttribute('y',oy);r.setAttribute('width',W);r.setAttribute('height',h);r.setAttribute('fill',fond);r.setAttribute('stroke','#000');r.setAttribute('stroke-width',0.18);svg.appendChild(r);
- // ordre d'origine (V48) : ligne 1 à gauche, ligne 2 au milieu, ligne 3 à droite en vertical
+ // ordre : ligne 1 à gauche, ligne 2 au milieu, ligne 3 à droite en vertical
  var lignes=[$('l1').value.trim(),$('l2').value.trim(),$('l3').value.trim()].filter(function(s){return s});
  var sz=[5.3,4.76,4.76].map(function(x){return x*k}),cw=W/n;
  for(var i=0;i<n;i++){var cx=ox+cw*(i+.5),cy=oy+h/2;
   var g=document.createElementNS(NS,'g');var cp=document.createElementNS(NS,'clipPath');var id='c'+ox+'_'+i;cp.setAttribute('id',id);var cr=document.createElementNS(NS,'rect');cr.setAttribute('x',ox+cw*i);cr.setAttribute('y',oy);cr.setAttribute('width',cw);cr.setAttribute('height',h);cp.appendChild(cr);svg.appendChild(cp);g.setAttribute('clip-path','url(#'+id+')');svg.appendChild(g);
-  var m=lignes.length,pas=6*k;
-  lignes.forEach(function(s,j){var off=(j-(m-1)/2)*pas;
+  var m=lignes.length,pas=6*k,logoLigne1=avecLogo&&$('ll').value=='ligne1',logoGauche=avecLogo&&$('ll').value=='gauche';
+  if(logoGauche){var colLogo=couleurLogo(col,fond);
+   if(v){var off0=-(m-1)/2*pas;logoLong(g,cx+off0,oy+h-tl/2-1,tl,Math.min(tl,pas*.95),colLogo,-90);
+    lignes.forEach(function(s,j){var off=(j-(m-1)/2)*pas;
+     if(j==0)txt(g,s,cx+off,cy-tl/2,sz[j],fam,wt,col,-90,h-tl-3);
+     else txt(g,s,cx+off,cy,sz[j],fam,wt,col,-90,h-3)})}
+   else{var off0=-(m-1)/2*pas;logoLong(g,ox+cw*i+tl/2+1,cy+off0,tl,Math.min(tl,pas*.95),colLogo,0);
+    lignes.forEach(function(s,j){var off=(j-(m-1)/2)*pas;
+     if(j==0)txt(g,s,cx+tl/2,cy+off,sz[j],fam,wt,col,0,cw-tl-1.5);
+     else txt(g,s,cx,cy+off,sz[j],fam,wt,col,0,cw-1.5)})}}
+  else if(logoLigne1){var colLogo=couleurLogo(col,fond),haut=Math.min(tl,7.5),d0=-(haut+m*pas)/2;
+   if(v){logoLong(g,cx+d0+haut/2,cy,h-4,haut,colLogo,-90);
+    lignes.forEach(function(s,j){txt(g,s,cx+d0+haut+(j+.55)*pas,cy,sz[j],fam,wt,col,-90,h-3)})}
+   else{logoLong(g,cx,cy+d0+haut/2,cw-2,haut,colLogo,0);
+    lignes.forEach(function(s,j){txt(g,s,cx,cy+d0+haut+(j+.55)*pas,sz[j],fam,wt,col,0,cw-1.5)})}}
+  else{lignes.forEach(function(s,j){var off=(j-(m-1)/2)*pas;
    if(v)txt(g,s,cx+off,cy-(avecLogo?tl/2:0),sz[j],fam,wt,col,-90,h-(avecLogo?tl+3:3));
    else txt(g,s,cx-(avecLogo?tl/2:0),cy+off,sz[j],fam,wt,col,0,cw-(avecLogo?tl+1.5:1.5))});
-  if(avecLogo){var colLogo=couleurLogo(col,fond);if(v)logo(g,cx,oy+h-tl/2-1,tl,colLogo,-90);else logo(g,ox+cw*i+cw-tl/2-1,cy,tl,colLogo,0)}}
+  if(avecLogo){var colLogo=couleurLogo(col,fond);if(v)logo(g,cx,oy+h-tl/2-1,tl,colLogo,-90);else logo(g,ox+cw*i+cw-tl/2-1,cy,tl,colLogo,0)}}}
  return h}
 function dessine(){var svg=$('apercu');while(svg.firstChild)svg.removeChild(svg.firstChild);var h=Math.min(60,Math.max(20,parseFloat(String($('ha').value).replace(',','.'))||35));
  svg.setAttribute('viewBox','-1 -1 202 '+(h+2));svg.setAttribute('width',Math.min(860,document.querySelector('.cadre').clientWidth-30));svg.setAttribute('height',(h+2)*Math.min(860,document.querySelector('.cadre').clientWidth-30)/202);bande(svg,0,0);
  var ref=$('l1').value.trim().toUpperCase(),c=COUL[ref];
  $('orig').innerHTML=c?'Couleur d\'origine publiée pour '+ref+' : <span class="orig">'+c+'</span>'+(($('cf').value.toLowerCase()!=TEINTES[c])?' — <a href="#" id="remet">remettre cette couleur</a>':''):'';
  var a=$('remet');if(a)a.onclick=function(e){e.preventDefault();$('cf').value=TEINTES[c];dessine()}}
-['l1','l2','l3','po','se','ha','re','ta','lg','tl','lc','cf','ct'].forEach(function(i){$(i).addEventListener('input',dessine);$(i).addEventListener('change',dessine)});
+['l1','l2','l3','po','se','ha','re','ta','lg','tl','lc','ll','cf','ct'].forEach(function(i){$(i).addEventListener('input',dessine);$(i).addEventListener('change',dessine)});
 $('imp').onclick=function(){var f=$('feuille');f.innerHTML='';var svg=document.createElementNS(NS,'svg');svg.setAttribute('xmlns',NS);
  svg.setAttribute('width','210mm');svg.setAttribute('height','297mm');svg.setAttribute('viewBox','0 0 210 297');f.appendChild(svg);
  var h=bande(svg,5,4.3);
@@ -123,7 +141,11 @@ $('imp').onclick=function(){var f=$('feuille');f.innerHTML='';var svg=document.c
  var t=document.createElementNS(NS,'text');t.setAttribute('x',110);t.setAttribute('y',y+1.2);t.setAttribute('font-size',3.2);t.setAttribute('font-family','Arial');t.textContent='Contrôle : ce trait doit mesurer exactement 100 mm';svg.appendChild(t);
  try{if(window.goatcounter&&goatcounter.count){goatcounter.count({path:'/compteur-impressions-etiquettes',title:'Compteur impressions étiquettes'});goatcounter.count({path:'impression-etiquette/'+($('l1').value.trim()||'sans-reference'),title:'Impression étiquette',event:true})}}catch(e){}
  setTimeout(function(){window.print()},150)};
-$('choixlogo').addEventListener('change',function(){if(this.value){chargeLogo(this.value,this.value==='logos/williams.svg'?'logos/logo-williams-bobine.svg':null)}else{CHARGE++;LOGO=null;$('lg').checked=false;$('aperculogo').removeAttribute('src');$('aperculogo').style.opacity='0.25';$('defile').classList.remove('vu');$('infologo').textContent=INFO_DEFAUT;dessine()}});
+$('choixlogo').addEventListener('change',function(){if(this.value){chargeLogo(this.value,this.value==='logos/williams.svg'?'logos/logo-williams-bobine.svg':null)}else{CHARGE++;LOGO=null;$('lg').checked=false;$('aperculogo').src='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';$('aperculogo').style.opacity='0.25';$('defile').classList.remove('vu');$('infologo').textContent=INFO_DEFAUT;dessine()}});
+// proposer un logo : ouvre la messagerie, n'envoie rien tout seul
+$('prop').onclick=function(){var c=$('choixlogo'),m=(c.value&&!LOGO)?c.selectedOptions[0].text:'',adr=atob('bW9jLmxpYW1nQHh4MzAwM2hnbnVq').split('').reverse().join('');
+ $('propsec').style.display='block';
+ location.href='mailto:'+adr+'?subject='+encodeURIComponent('Logo pour les étiquettes'+(m?' - '+m:''))+'&body='+encodeURIComponent('Bonjour Toussu,\n\nMarque : '+m+'\nJe joins le logo à ce message (SVG de préférence, sinon une image bien nette).\n\nNom ou pseudo : \n')};
 // préremplissage depuis la fiche bobine
 (function(){var q=new URLSearchParams(location.search);['l1','l2','l3'].forEach(function(k){if(q.get(k)!==null)$(k).value=q.get(k)});
  var ref=$('l1').value.trim().toUpperCase();if(q.get('l1')&&COUL[ref])$('cf').value=TEINTES[COUL[ref]];})();

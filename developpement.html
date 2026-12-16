@@ -7,24 +7,32 @@
 .menuh a.retour,.menuh a.retour:visited{background:linear-gradient(#5a5a5a,#1e1e1e);border-color:#888}
 .web{font-size:9.5pt;color:#a0a0c0;margin:-6px 0 12px;text-align:center}.web a{margin:0 4px}
 .seul{max-width:900px;margin:0 auto;padding:0 20px 20px;text-align:center}
+
+@media(max-width:820px){table.proj tr:first-child{display:none}table.proj,table.proj tbody,table.proj tr,table.proj td{display:block;width:auto}table.proj tr{border:1px solid #333;margin:0 0 10px}table.proj td{border:0}table.proj td[data-t]::before{content:attr(data-t) " : ";color:#8080c0;font-weight:bold}}
 </style></head>
 <body><div class="page">
 <div class="haut"><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."><a class="ban" href="accueil.html"><b>TOUSSU EXPERIENCE</b><i>FLIPPERS &bull; &Eacute;LECTRONIQUE &bull; NEED FOR SPEED IV</i></a><img class="globe" src="images/globe_clair.gif" alt="" title="Ne tapez pas trop fort..."></div>
 <div class="menuh"><a class="retour" href="accueil.html">&#9664; Accueil</a><a href="banc-6803.html">Banc 6803</a><a href="atelier.html">L'atelier</a><a href="documents.html">Documentation</a></div>
-<div class="seul"><div class="slogan">Les outils que je fabrique pour dépanner</div><h1>D&eacute;veloppement</h1><p>Les outils que je fabrique pour d&eacute;panner mes machines. Quand c'est fini et test&eacute;, je partage tout : sch&eacute;mas, programmes et notices.</p>
-<table class="liste"><tr><th>Projet</th><th>&Agrave; quoi &ccedil;a sert</th><th width="90">&Eacute;tat</th></tr>
-<tr><td><a href="banc-6803.html"><b>Banc de test 6803</b></a></td><td>Tester les cartes CPU Bally 6803 avec un Arduino Mega et une EPROM de test. <a href="banc-6803.html">Voir le banc</a></td><td>il marche, je l'am&eacute;liore</td></tr>
-<tr><td><b>Banc de test CPU Bally</b></td><td>Tester les cartes MPU Bally avec un Arduino Mega.</td><td>en service</td></tr>
-<tr><td><b>Testeur de circuits</b></td><td>Tester les circuits int&eacute;gr&eacute;s 74xx sur Arduino Mega, &eacute;cran tactile.</td><td>en cours</td></tr>
-<tr><td><b>Carte relais lock</b></td><td>Remplacer le relais Lock des Williams &eacute;lectrom&eacute;caniques par une petite carte.</td><td>projet</td></tr>
-<tr><td><b>Carte ampli JAMMA</b></td><td>Carte intercalaire JAMMA : ampli vid&eacute;o, voltm&egrave;tres, son.</td><td>projet</td></tr>
-</table></div>
+<div class="seul"><div class="slogan">Les outils que je fabrique pour dépanner</div><h1>Mes projets</h1><p>Les outils que je fabrique pour d&eacute;panner mes machines. Quand c'est fini et test&eacute;, je partage.</p>
+<p><b style="color:#ffff80">Une id&eacute;e, un conseil, envie d'essayer ?</b> N'h&eacute;sitez pas &agrave; participer.</p>
+<p><a class="gros" id="part" href="#" title="Ouvre votre messagerie avec un message d&eacute;j&agrave; pr&ecirc;t">&#9993; Participer</a></p>
+<p id="partsec" style="display:none;font-size:9.5pt;color:#a0a0c0">Rien ne s'est ouvert ? Contactez <b>Toussu</b> sur FlipperFrance.</p>
+<table class="liste proj"><tr><th>Projet</th><th>&Agrave; quoi &ccedil;a sert</th><th width="90">&Eacute;tat</th><th width="230">Coup de main</th></tr>
+<tr><td><a href="banc-6803.html"><b>Banc de test 6803</b></a></td><td>Tester les cartes CPU Bally 6803 avec un Arduino Mega et une EPROM de test. <a href="banc-6803.html">Voir le banc</a></td><td data-t="&Eacute;tat">il marche, je l'am&eacute;liore</td><td data-t="Coup de main">Des testeurs avec d'autres cartes 6803</td></tr>
+<tr><td><b>Banc de test CPU Bally</b></td><td>Tester les cartes MPU Bally avec un Arduino Mega.</td><td data-t="&Eacute;tat">en service</td><td data-t="Coup de main">&mdash;</td></tr>
+<tr><td><b>Testeur de circuits</b></td><td>Tester les circuits int&eacute;gr&eacute;s 74xx sur Arduino Mega, &eacute;cran tactile.</td><td data-t="&Eacute;tat">en cours</td><td data-t="Coup de main">La liste des circuits &agrave; ajouter en premier</td></tr>
+<tr><td><b>Carte relais lock</b></td><td>Remplacer le relais Lock des Williams &eacute;lectrom&eacute;caniques par une petite carte.</td><td data-t="&Eacute;tat">projet</td><td data-t="Coup de main">L'avis d'un &eacute;lectronicien sur le sch&eacute;ma</td></tr>
+<tr><td><b>Carte ampli JAMMA</b></td><td>Carte intercalaire JAMMA : ampli vid&eacute;o, voltm&egrave;tres, son.</td><td data-t="&Eacute;tat">projet</td><td data-t="Coup de main">Des essais sur d'autres bornes</td></tr>
+</table>
+<p style="font-size:9.5pt;color:#a0a0c0">Mes cr&eacute;ations sont partag&eacute;es sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener">Creative Commons BY-NC-SA 4.0</a> : copie et modification autoris&eacute;es en citant Toussu, aux m&ecirc;mes conditions. <b style="color:#ffff80">Vente interdite sans mon accord.</b></p></div>
 <div class="basnav"><a class="btn" href="accueil.html">&#9664; Retour &agrave; l'accueil</a><a class="btn" href="#">&#9650; Haut de page</a><a class="btn" href="index.html">&#9654; Rejouer l'entr&eacute;e</a></div>
 <div class="pied"><span class="matchbox" id="match">MATCH<b>--</b></span>
 <div id="replay"><strong>REPLAY !</strong>Le num&eacute;ro de match est tomb&eacute; juste. Votre partie gratuite : <span></span></div>
 Toussu Experience &mdash; site fait main &mdash; mise &agrave; jour d&eacute;cembre 2026</div>
 </div>
 <div id="tiltmsg">TILT</div>
+<script>document.getElementById('part').onclick=function(e){e.preventDefault();document.getElementById('partsec').style.display='block';
+location.href='mailto:'+atob('bW9jLmxpYW1nQHh4MzAwM2hnbnVq').split('').reverse().join('')+'?subject='+encodeURIComponent('Mes projets - je participe')+'&body='+encodeURIComponent('Bonjour Toussu,\n\nProjet : \nMon idée, ou ce que je peux faire : \n\nNom ou pseudo : \n')};</script>
 <script src="site.js"></script>
 <script>(function(){var n=0,t;document.querySelectorAll('.globe').forEach(function(g){g.addEventListener('click',function(){n++;clearTimeout(t);t=setTimeout(function(){n=0},900);if(n>=3){n=0;var p=document.querySelector('.page'),m=document.getElementById('tiltmsg');p.classList.remove('tilt');void p.offsetWidth;p.classList.add('tilt');m.style.display='block';setTimeout(function(){m.style.display='none'},2500)}})})})();</script>
 </body></html>

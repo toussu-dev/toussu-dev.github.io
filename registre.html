@@ -48,11 +48,11 @@
 <label>Un mot, une histoire, une particularit&eacute; ? (facultatif)</label><textarea id="r_mot" rows="3"></textarea>
 <p style="font-size:10pt;color:#d0d0d0"><b>Comment &ccedil;a marche :</b> le bouton n&rsquo;envoie rien tout seul. Il ouvre votre messagerie avec un message d&eacute;j&agrave; rempli ; vous le relisez, vous pouvez y joindre une photo, puis vous l&rsquo;envoyez vous-m&ecirc;me.</p>
 <button id="r_go">Pr&eacute;parer mon message d&rsquo;inscription</button>
-<div class="envoi" id="r_secours" style="display:none">Si aucune messagerie ne s&rsquo;est ouverte, copiez ce texte et envoyez-le &agrave; <b id="r_adr"></b> :<pre id="r_txt"></pre></div>
+<div class="envoi" id="r_secours" style="display:none">Si aucune messagerie ne s&rsquo;est ouverte, copiez ce texte et envoyez-le en message priv&eacute; &agrave; <b>Toussu</b>, sur FlipperFrance :<pre id="r_txt"></pre></div>
 </form>
 <script>(function(){var b=document.getElementById('r_go');if(!b)return;b.onclick=function(){function v(i){return document.getElementById(i).value}
 var t='Machine : '+v('r_mach')+'\nNumero de serie : '+v('r_num')+'\nRegion : '+v('r_reg')+'\nEtat : '+v('r_etat')+'\nNom affiche : '+(v('r_nom')||'anonyme')+'\n\n'+v('r_mot');
-var adr='jungh3003xx'+'@'+'gmail.com';document.getElementById('r_adr').textContent=adr;document.getElementById('r_txt').textContent='Objet : Registre des survivants - '+v('r_mach')+'\n\n'+t;document.getElementById('r_secours').style.display='block';
+var adr=atob('bW9jLmxpYW1nQHh4MzAwM2hnbnVq').split('').reverse().join('');document.getElementById('r_txt').textContent='Objet : Registre des survivants - '+v('r_mach')+'\n\n'+t;document.getElementById('r_secours').style.display='block';
 location.href='mailto:'+adr+'?subject='+encodeURIComponent('Registre des survivants - '+v('r_mach'))+'&body='+encodeURIComponent(t)}})();</script></div>
 <div class="basnav"><a class="btn" href="accueil.html">&#9664; Retour &agrave; l'accueil</a><a class="btn" href="#">&#9650; Haut de page</a><a class="btn" href="index.html">&#9654; Rejouer l'entr&eacute;e</a></div>
 <div class="pied"><span class="matchbox" id="match">MATCH<b>--</b></span>
